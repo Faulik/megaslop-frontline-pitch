@@ -444,6 +444,7 @@
     .cell:hover { border-color: var(--accent-2); background: rgba(56, 189, 248, 0.16); transform: scale(1.08); z-index: 2; }
     .cell.p1 { border-color: var(--accent-2); background: rgba(56, 189, 248, 0.3); color: #fff; }
     .cell.p2 { border-color: var(--accent); background: rgba(255, 107, 53, 0.3); color: #fff; }
+    .cell.vein { border-color: var(--gold); background: rgba(245, 158, 11, 0.28); color: #fcd34d; box-shadow: inset 0 0 8px rgba(245, 158, 11, 0.5); }
     .cell.mutated { box-shadow: 0 0 0 1.5px #a855f7, 0 0 8px rgba(168, 85, 247, 0.65); background: rgba(168, 85, 247, 0.42); }
     .hand-bar {
       display: flex;
@@ -526,7 +527,7 @@
   <div class="brand">
     <span class="brand-dot"></span>
     MEGASLOP: FRONTLINE
-    <span class="badge b-blue" style="font-size:10px; padding:2px 7px;">v0.7</span>
+    <span class="badge b-blue" style="font-size:10px; padding:2px 7px;">v0.8</span>
   </div>
   <div class="nav-pills" id="navPills"></div>
   <div class="page-counter" id="pageCounter">1 / 8</div>
@@ -539,8 +540,7 @@
       <div class="eyebrow">Страница 1 • Концепт и живое превью</div>
       <h1>Musou × Castle Fight × Megabonk</h1>
       <p class="subtitle">
-        Кооп-экшен на 1–4 игроков против ИИ (до 30 минут). Герои влетают в масштабную битву армий на 2 линиях:
-        косят толпы автоатаками, вырезают вражеских офицеров, захватывают лагеря и строят <strong>комбо-бараки</strong>.
+        Кооп-экшен на 1–4 игроков против ИИ (до 30 минут). <strong>70% успеха — стройка и мутации армии на сетке 20×20</strong>, <strong>30% — действия героев</strong> в масштабной битве на 2 линиях.
       </p>
     </div>
 
@@ -680,8 +680,8 @@
 
     <div class="build-ui">
       <div class="build-topbar">
-        <span><strong>Интерактивная сетка 20×20 (вид сверху по <span class="kbd">F</span>):</strong> кликни по любой клетке, чтобы поставить выбранный дом (синий — твой, оранжевый — напарник, <strong style="color:#d8b4fe">фиолетовый — мутация при соседстве</strong>).</span>
-        <span class="badge b-purple">Сетка 20×20 • Соседство = Мутация</span>
+        <span><strong>Интерактивная сетка 20×20 (вид сверху по <span class="kbd">F</span>):</strong> <strong style="color:#fcd34d">★ Жилы энергии</strong>, синий — твой дом, оранжевый — напарник, <strong style="color:#d8b4fe">фиолетовый — мутация</strong>.</span>
+        <span class="badge b-purple">Жилы • Слияние ★→★★★ • Гильдия vs Мутация</span>
       </div>
       <div class="build-grid-wrap">
         <div class="lane-sidebar">
@@ -696,19 +696,19 @@
 
     <div class="grid-3">
       <div class="card">
-        <span class="badge b-green">3 дома • Тир 1</span>
-        <h3>Основа строя</h3>
-        <p>Дешёвые базовые отряды: щитоносцы, стрелки, бегуны. Быстро закрывают фронт на старте.</p>
+        <span class="badge b-gold">1. Жилы и Энергия (Factorio)</span>
+        <h3>Цепочки питания</h3>
+        <p>На сетке 20×20 случайно спавнятся 3–4 жилы стихий. Дома проводят энергию по цепочке, давая перегрузку подключённым зданиям.</p>
       </div>
       <div class="card">
-        <span class="badge b-blue">2 дома • Тир 2</span>
-        <h3>Специалисты</h3>
-        <p>Тяжёлые бойцы, паладины, маги, подрывники. Усиливают волну и пробивают вражеский строй.</p>
+        <span class="badge b-blue">2. Слияние домов (Auto-Chess)</span>
+        <h3>Апгрейд ★ → ★★ → ★★★</h3>
+        <p>2 одинаковых дома рядом сливаются в один усиленный дом, освобождая клетки на сетке и резко усиливая юнитов.</p>
       </div>
       <div class="card">
-        <span class="badge b-purple">1 дом • Тир 3</span>
-        <h3>Козырь матча</h3>
-        <p>Дорогие гиганты, осадные машины и элитные чудовища. Апгрейдятся внутри тира за золото.</p>
+        <span class="badge b-purple">3. Свои vs Чужие (Civ VI)</span>
+        <h3>Гильдия, Мутация и 2×2</h3>
+        <p>Свои рядом = <strong>Гильдия</strong> (темп). Чужие рядом = <strong>Мутация AoW4</strong>. Квадрат 2×2 разных игроков = <strong>Квартал-Флагман</strong>. <em>(Бэклог: тетрис-формы)</em></p>
       </div>
     </div>
 
@@ -777,19 +777,19 @@
 
     <div class="grid-3">
       <div class="card">
-        <span class="badge b-blue">Мобильность</span>
-        <h3>Рывок к напарнику</h3>
-        <p>КД 25 сек. Перекидывает героя по дуге прямо к союзнику (даже на другую линию) с ударной волной при приземлении — мгновенное спасение просевшего фронта.</p>
+        <span class="badge b-blue">Роли 70/30</span>
+        <h3>Разведчик ↔ Архитектор</h3>
+        <p>Один держит фронт и пингует угрозы ИИ, второй у Стола Командира перестраивает сетку 20×20 под контр-мутацию. Плюс <strong>Рывок к напарнику</strong> (КД 25 сек).</p>
       </div>
       <div class="card">
         <span class="badge b-gold">Общая экономика</span>
-        <h3>Кузня Титана на базе</h3>
-        <p>Любой игрок скидывает лишнее золото в общий котёл. На 100% на выбранную линию выходит <strong>Осадный Титан</strong>, который проламывает вражеские лагеря.</p>
+        <h3>Инвестиции в Тир-3 и Титан</h3>
+        <p>Можно скинуть золото прямо в чужой дом на сетке для быстрого Тир-3 или в общий котёл <strong>Кузни Титана</strong>.</p>
       </div>
       <div class="card">
-        <span class="badge b-green">Из Megaslop</span>
-        <h3>Базовая выручка</h3>
-        <p>Щит ближайшему союзнику (<span class="kbd">R</span>), лечение отряда (<span class="kbd">Q</span>), поднятие павшего и быстрый пинг точки (<span class="kbd">G</span>).</p>
+        <span class="badge b-green">Катализатор армии</span>
+        <h3>Герои создают окна</h3>
+        <p>Герои не сносят Цитадель в соло — они вырезают офицеров, прикрывают мутантов, дают хил (<span class="kbd">Q</span>), щит (<span class="kbd">R</span>) и Парный Мусоу.</p>
       </div>
     </div>
   </section>
@@ -870,50 +870,35 @@
     </div>
   </section>
 
-  <!-- SLIDE 8: MATCH TIMELINE -->
-  <section class="slide" data-title="8. Таймлайн">
+  <!-- SLIDE 8: DYNAMIC DIRECTOR -->
+  <section class="slide" data-title="8. Режиссёр">
     <div class="slide-header">
-      <div class="eyebrow">Страница 8 • Темп матча</div>
-      <h1>Эскалация боя: от 00:00 до 30:00</h1>
-      <p class="subtitle">Чёткая драматургия забега на 20–30 минут — от первых домов Тир-1 до столкновения Тир-3 мутантов и штурма Цитадели.</p>
+      <div class="eyebrow">Страница 8 • Песочница войны (до 30 минут)</div>
+      <h1>Динамический Режиссёр вместо жёсткого таймлайна</h1>
+      <p class="subtitle">Никакого сценария «на 6-й минуте делай Х» — темп матча рождается из вашей застройки 20×20 и адаптивной реакции ИИ.</p>
     </div>
 
-    <table>
-      <thead>
-        <tr>
-          <th style="width:15%">Время</th>
-          <th style="width:22%">Фаза</th>
-          <th style="width:35%">Что происходит на карте</th>
-          <th style="width:28%">Цель команды</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>00:00 – 06:00</strong></td>
-          <td><span class="badge b-green">1. Разведка (Тир-1)</span></td>
-          <td>Идут базовые волны пехоты. Игроки берут первые уровни и ставят дома Тир-1 на сетке базы.</td>
-          <td>Захватить первые передовые лагеря и удержать строй.</td>
-        </tr>
-        <tr>
-          <td><strong>06:00 – 14:00</strong></td>
-          <td><span class="badge b-blue">2. Тир-2 и Мутации</span></td>
-          <td>У ИИ выходят Офицеры с аурами и осадные юниты. Открывается Центральный алтарь.</td>
-          <td>Соединить соседние клетки ради мутаций, вырезать офицеров, забрать Центр.</td>
-        </tr>
-        <tr>
-          <td><strong>14:00 – 22:00</strong></td>
-          <td><span class="badge b-orange">3. Война и Тир-3</span></td>
-          <td>Усиленные волны ИИ с двух сторон + Чемпионы и Парные Офицеры. Выходят дома Тир-3.</td>
-          <td>Перекидываться рывком, жать Парный Мусоу, выпустить Титана.</td>
-        </tr>
-        <tr>
-          <td><strong>22:00 – 30:00</strong></td>
-          <td><span class="badge b-purple">4. Штурм Цитадели</span></td>
-          <td>При захвате обоих передовых лагерей падают ворота базы ИИ. Выходит Финальный Генерал.</td>
-          <td>Убить Генерала и добить Цитадель ИИ до конца 30-й минуты.</td>
-        </tr>
-      </tbody>
-    </table>
+    <div class="grid-2">
+      <div class="card">
+        <span class="badge b-green">Свобода стратегии</span>
+        <h3>Нет единственно верного пути</h3>
+        <ul>
+          <li><strong>Раш числом:</strong> застроить сетку Тир-1 «Гильдиями» и задавить ИИ за 12 минут.</li>
+          <li><strong>Выход в Тир-3:</strong> уйти в оборону, скинуться золотом в 2×2 Квартал-Флагман и выпустить неубиваемую волну.</li>
+          <li><strong>Асимметрия:</strong> залить всю мощь на одну линию, пока герои сдерживают вторую.</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="badge b-orange">ИИ-Режиссёр</span>
+        <h3>Реакция на ваши действия</h3>
+        <ul>
+          <li><strong>Контрмеры:</strong> давите одной мутацией → ИИ строит Контр-барак или шлёт Парных Офицеров.</li>
+          <li><strong>Окна возможностей:</strong> случайные события на карте (<em>Золотой караван</em>, <em>Обелиск</em>) — можно забрать героями или проигнорировать.</li>
+          <li><strong>Sudden Death (25–30 мин):</strong> если Цитадели живы, включается <strong>Тотальный Штурм</strong> (ускоренный спавн всех домов без регена баз).</li>
+        </ul>
+      </div>
+    </div>
   </section>
 
   <!-- SLIDE 9: MVP SCOPE -->
@@ -950,6 +935,7 @@
     <div class="card" style="margin-top:4px;">
       <h3>История версий (Changelog)</h3>
       <ul>
+        <li><strong>v0.8</strong> (2026-12-18) — Баланс 70% стройка / 30% герои; 3 механики сетки (Жилы, Слияние ★→★★★, Гильдия vs Мутация + 2×2); Динамический Режиссёр вместо жёсткого таймлайна.</li>
         <li><strong>v0.7</strong> (2026-12-18) — Строительная сетка базы расширена до 20×20 клеток (обновлено интерактивное превью).</li>
         <li><strong>v0.6</strong> (2026-12-18) — Длительность матча увеличена до 30 минут, обновлён таймлайн фаз (00:00 → 30:00).</li>
         <li><strong>v0.5</strong> (2026-12-18) — Визуальное превью стройки по клеткам + доступ к стройке только из спец-точек (Стол Командира / Знамя лагеря).</li>
@@ -1210,7 +1196,10 @@
   const GRID_SIZE = 20;
   const gridData = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(null));
 
-  // Pre-seed a few example houses & mutations
+  // Pre-seed a few example veins, houses & mutations
+  gridData[2][2] = { owner:'vein', name:'Жила Огня', short:'★', tier:'Жила' };
+  gridData[10][10] = { owner:'vein', name:'Кристальная жила', short:'★', tier:'Жила' };
+  gridData[17][2] = { owner:'vein', name:'Проклятая жила', short:'★', tier:'Жила' };
   gridData[2][3] = { owner:'p1', name:'Рыцари', short:'Р2', tier:'Т2' };
   gridData[2][4] = { owner:'p2', name:'Споровики', short:'С1', tier:'Т1' };
   gridData[3][4] = { owner:'p2', name:'Споровики', short:'С1', tier:'Т1' };
@@ -1221,10 +1210,11 @@
   gridData[17][5] = { owner:'p2', name:'Нежить', short:'Н1', tier:'Т1' };
 
   function hasOtherNeighbor(r, c, owner) {
+    if (owner === 'vein') return false;
     const dirs = [[0,1],[0,-1],[1,0],[-1,0]];
     return dirs.some(([dr, dc]) => {
       const nr = r + dr, nc = c + dc;
-      return gridData[nr] && gridData[nr][nc] && gridData[nr][nc].owner !== owner;
+      return gridData[nr] && gridData[nr][nc] && gridData[nr][nc].owner !== owner && gridData[nr][nc].owner !== 'vein';
     });
   }
 
