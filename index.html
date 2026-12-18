@@ -378,6 +378,83 @@
       font-weight: 700;
     }
 
+    /* Build Grid Visual Preview (Slide 4) */
+    .build-ui {
+      background: #090c12;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .build-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .build-grid {
+      display: grid;
+      grid-template-columns: 110px repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      align-items: center;
+    }
+    @media (max-width: 780px) {
+      .build-grid { grid-template-columns: 70px repeat(5, minmax(0, 1fr)); gap: 5px; }
+    }
+    .lane-tag {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .cell {
+      height: 62px;
+      border-radius: 9px;
+      border: 1px dashed #2e3b59;
+      background: rgba(20, 25, 38, 0.7);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 11px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: 0.15s;
+      padding: 4px;
+      position: relative;
+    }
+    .cell:hover { border-color: var(--accent-2); background: rgba(56, 189, 248, 0.08); }
+    .cell.p1 { border: 1.5px solid var(--accent-2); background: rgba(56, 189, 248, 0.14); color: var(--text); }
+    .cell.p2 { border: 1.5px solid var(--accent); background: rgba(255, 107, 53, 0.14); color: var(--text); }
+    .cell.mutated { box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.65), 0 0 14px rgba(168, 85, 247, 0.35); }
+    .cell strong { font-size: 11.5px; line-height: 1.2; }
+    .cell small { font-size: 10px; opacity: 0.8; }
+    .hand-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+    .house-card {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 11.5px;
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .house-card.selected { border-color: var(--accent-2); background: rgba(56, 189, 248, 0.18); }
+
     /* Footer controls */
     footer {
       position: fixed;
@@ -440,7 +517,7 @@
   <div class="brand">
     <span class="brand-dot"></span>
     MEGASLOP: FRONTLINE
-    <span class="badge b-blue" style="font-size:10px; padding:2px 7px;">v0.4</span>
+    <span class="badge b-blue" style="font-size:10px; padding:2px 7px;">v0.5</span>
   </div>
   <div class="nav-pills" id="navPills"></div>
   <div class="page-counter" id="pageCounter">1 / 8</div>
@@ -589,7 +666,16 @@
     <div class="slide-header">
       <div class="eyebrow">Страница 4 • Castle Fight × Age of Wonders 4</div>
       <h1>30 домов, стройка по сетке (клетки) и Мутации рас</h1>
-      <p class="subtitle">Общий пул: <strong>30 домов</strong> (15 Тир-1, 10 Тир-2, 5 Тир-3) → каждому игроку выпадают <strong>6 случайных</strong>. Стройка свободная по клеткам, как в Castle Fight: ставишь дома куда хочешь, а <strong>соседние клетки с домом напарника</strong> сливают отряды в мутантов (как в AoW4).</p>
+      <p class="subtitle">Общий пул: <strong>30 домов</strong> (15 Тир-1, 10 Тир-2, 5 Тир-3) → каждому игроку выпадают <strong>6 случайных</strong>. Доступ к стройке — <strong>только из спец-точек</strong> (<span class="kbd">F</span> у Стола Командира на базе или у Знамени захваченного лагеря).</p>
+    </div>
+
+    <div class="build-ui">
+      <div class="build-topbar">
+        <span><strong>Визуальное превью стройки (вид сверху по <span class="kbd">F</span> у спец-точки):</strong> кликни по пустой клетке, чтобы поставить выбранный дом. Соседство с домом напарника (оранжевым) даёт <strong style="color:#d8b4fe">фиолетовую мутацию</strong>!</span>
+        <span class="badge b-purple">Соседние клетки = Мутация AoW4</span>
+      </div>
+      <div class="build-grid" id="buildGrid"></div>
+      <div class="hand-bar" id="handBar"></div>
     </div>
 
     <div class="grid-3">
@@ -848,6 +934,7 @@
     <div class="card" style="margin-top:4px;">
       <h3>История версий (Changelog)</h3>
       <ul>
+        <li><strong>v0.5</strong> (2026-12-18) — Визуальное превью стройки по клеткам + доступ к стройке только из спец-точек (Стол Командира / Знамя лагеря).</li>
         <li><strong>v0.4</strong> (2026-12-18) — Свободная стройка по сетке/клеткам (соседство = мутация) + версионирование.</li>
         <li><strong>v0.3</strong> (2026-12-18) — Общий пул из 30 домов (15 Тир-1, 10 Тир-2, 5 Тир-3) → 6 случайных игроку.</li>
         <li><strong>v0.2</strong> (2026-12-18) — Расовые мутации отрядов (AoW4) + 5 вариантов «живых врагов» (безопасный Nemesis).</li>
@@ -1089,6 +1176,73 @@
     requestAnimationFrame(loop);
   }
   loop();
+
+  // --- Interactive Build Grid Preview (Slide 4) ---
+  const buildGridEl = document.getElementById('buildGrid');
+  const handBarEl = document.getElementById('handBar');
+  const hand = [
+    { name: 'Щиты', tier: 'Т1' },
+    { name: 'Лучники', tier: 'Т1' },
+    { name: 'Бегуны', tier: 'Т1' },
+    { name: 'Рыцари', tier: 'Т2' },
+    { name: 'Маги', tier: 'Т2' },
+    { name: 'Голем', tier: 'Т3' }
+  ];
+  let selectedHouse = 3;
+  const gridData = [
+    [ { owner:'p1', name:'Рыцари', tier:'Т2' }, { owner:'p2', name:'Споровики', tier:'Т1' }, null, null, null ],
+    [ null, null, { owner:'p1', name:'Лучники', tier:'Т1' }, null, null ],
+    [ { owner:'p2', name:'Демоны', tier:'Т2' }, { owner:'p1', name:'Щиты', tier:'Т1' }, null, null, null ]
+  ];
+  const rowLabels = ['↑ Верхняя', '↔ Выбор', '↓ Нижняя'];
+
+  function hasOtherNeighbor(r, c, owner) {
+    const dirs = [[0,1],[0,-1],[1,0],[-1,0]];
+    return dirs.some(([dr, dc]) => {
+      const nr = r + dr, nc = c + dc;
+      return gridData[nr] && gridData[nr][nc] && gridData[nr][nc].owner !== owner;
+    });
+  }
+
+  function renderBuildUI() {
+    buildGridEl.innerHTML = '';
+    gridData.forEach((row, r) => {
+      const lbl = document.createElement('div');
+      lbl.className = 'lane-tag';
+      lbl.textContent = rowLabels[r];
+      buildGridEl.appendChild(lbl);
+
+      row.forEach((cell, c) => {
+        const el = document.createElement('div');
+        el.className = 'cell';
+        if (cell) {
+          const mut = hasOtherNeighbor(r, c, cell.owner);
+          el.classList.add(cell.owner);
+          if (mut) el.classList.add('mutated');
+          el.innerHTML = `<strong>${cell.name} (${cell.tier})</strong><small>${cell.owner === 'p1' ? 'Твой дом' : 'Напарник'}${mut ? ' • Мутация!' : ''}</small>`;
+          el.onclick = () => { if (cell.owner === 'p1') { gridData[r][c] = null; renderBuildUI(); } };
+        } else {
+          el.innerHTML = '<span>+ клетка</span>';
+          el.onclick = () => {
+            const h = hand[selectedHouse];
+            gridData[r][c] = { owner: 'p1', name: h.name, tier: h.tier };
+            renderBuildUI();
+          };
+        }
+        buildGridEl.appendChild(el);
+      });
+    });
+
+    handBarEl.innerHTML = '';
+    hand.forEach((h, i) => {
+      const btn = document.createElement('button');
+      btn.className = 'house-card' + (i === selectedHouse ? ' selected' : '');
+      btn.textContent = `${i + 1}. ${h.name} (${h.tier})`;
+      btn.onclick = () => { selectedHouse = i; renderBuildUI(); };
+      handBarEl.appendChild(btn);
+    });
+  }
+  renderBuildUI();
 </script>
 </body>
 </html>
