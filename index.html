@@ -1,0 +1,1023 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEGASLOP: FRONTLINE — Презентация концепта</title>
+  <style>
+    :root {
+      --bg: #0c0f16;
+      --bg-card: #141926;
+      --bg-card-2: #1b2234;
+      --border: #27314a;
+      --text: #e8edf7;
+      --muted: #93a1be;
+      --accent: #ff6b35;
+      --accent-2: #38bdf8;
+      --ally: #22c55e;
+      --enemy: #ef4444;
+      --gold: #f59e0b;
+      --purple: #a855f7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #192238 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      overflow-x: hidden;
+    }
+
+    /* Top bar */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 28px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(12, 15, 22, 0.85);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      font-size: 15px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    .nav-pills {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav-pill {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .nav-pill:hover {
+      border-color: var(--accent-2);
+      color: var(--text);
+    }
+
+    .nav-pill.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .page-counter {
+      font-size: 13px;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      min-width: 60px;
+      text-align: right;
+    }
+
+    /* Main stage */
+    main {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: stretch;
+      padding: 28px 24px 90px;
+    }
+
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1120px;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .slide.active {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .slide-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .eyebrow {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+
+    h1 {
+      font-size: clamp(26px, 3.2vw, 38px);
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 820px;
+      line-height: 1.5;
+    }
+
+    /* Grid & Cards */
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+    @media (max-width: 860px) {
+      .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card h3 {
+      font-size: 16px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card p, .card li {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+
+    .card ul {
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .b-orange { background: rgba(255, 107, 53, 0.16); color: #ff8c61; border: 1px solid rgba(255, 107, 53, 0.35); }
+    .b-blue { background: rgba(56, 189, 248, 0.14); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.35); }
+    .b-green { background: rgba(34, 197, 94, 0.14); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .b-purple { background: rgba(168, 85, 247, 0.16); color: #d8b4fe; border: 1px solid rgba(168, 85, 247, 0.35); }
+    .b-gold { background: rgba(245, 158, 11, 0.16); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+
+    /* Interactive Canvas Preview */
+    .preview-wrap {
+      background: #090c12;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .preview-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .legend {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .btn-mini {
+      background: var(--bg-card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn-mini:hover { border-color: var(--accent); color: #fff; }
+    .btn-mini.accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    canvas#battlePreview {
+      width: 100%;
+      height: 290px;
+      border-radius: 10px;
+      background: #0d121d;
+      display: block;
+    }
+
+    /* Block-Logic Flowcharts */
+    .flow {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+
+    .flow-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .node {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      min-width: 170px;
+      max-width: 260px;
+      text-align: center;
+      font-size: 13px;
+      line-height: 1.4;
+      position: relative;
+    }
+
+    .node strong {
+      display: block;
+      color: var(--text);
+      margin-bottom: 3px;
+      font-size: 13.5px;
+    }
+
+    .node span { color: var(--muted); font-size: 12px; }
+    .node.n-accent { border-color: var(--accent); background: rgba(255, 107, 53, 0.1); }
+    .node.n-blue { border-color: var(--accent-2); background: rgba(56, 189, 248, 0.08); }
+    .node.n-green { border-color: var(--ally); background: rgba(34, 197, 94, 0.08); }
+    .node.n-enemy { border-color: var(--enemy); background: rgba(239, 68, 68, 0.08); }
+    .node.n-purple { border-color: var(--purple); background: rgba(168, 85, 247, 0.1); }
+    .node.n-gold { border-color: var(--gold); background: rgba(245, 158, 11, 0.1); }
+
+    .arrow {
+      color: var(--muted);
+      font-size: 18px;
+      font-weight: 700;
+      user-select: none;
+    }
+
+    .arrow-down {
+      text-align: center;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      font-size: 13.5px;
+    }
+
+    th, td {
+      padding: 12px 14px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--bg-card-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 12.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    td { color: var(--muted); line-height: 1.45; }
+    td strong { color: var(--text); }
+    tr:last-child td { border-bottom: none; }
+
+    /* Controls keycap */
+    .kbd {
+      display: inline-block;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg-card-2);
+      border: 1px solid #394769;
+      color: var(--text);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Footer controls */
+    footer {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 14px 28px;
+      background: rgba(12, 15, 22, 0.9);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      z-index: 20;
+    }
+
+    .hint { font-size: 12px; color: var(--muted); }
+
+    .controls {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-nav {
+      background: var(--bg-card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 18px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .btn-nav:hover:not(:disabled) {
+      border-color: var(--accent-2);
+      background: #232d45;
+    }
+
+    .btn-nav.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .btn-nav.primary:hover:not(:disabled) {
+      filter: brightness(1.08);
+    }
+
+    .btn-nav:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-dot"></span>
+    MEGASLOP: FRONTLINE
+  </div>
+  <div class="nav-pills" id="navPills"></div>
+  <div class="page-counter" id="pageCounter">1 / 8</div>
+</header>
+
+<main>
+  <!-- SLIDE 1: CONCEPT & LIVE PREVIEW -->
+  <section class="slide active" data-title="1. Превью">
+    <div class="slide-header">
+      <div class="eyebrow">Страница 1 • Концепт и живое превью</div>
+      <h1>Musou × Castle Fight × Megabonk</h1>
+      <p class="subtitle">
+        Кооп-экшен на 1–4 игроков против ИИ (10–15 минут). Герои влетают в масштабную битву армий на 2 линиях:
+        косят толпы автоатаками, вырезают вражеских офицеров, захватывают лагеря и строят <strong>комбо-бараки</strong>.
+      </p>
+    </div>
+
+    <div class="preview-wrap">
+      <div class="preview-toolbar">
+        <div class="legend">
+          <span><i class="dot" style="background:#22c55e"></i>Ваши отряды</span>
+          <span><i class="dot" style="background:#ef4444"></i>Армия ИИ</span>
+          <span><i class="dot" style="background:#38bdf8"></i>Герои (автоатаки)</span>
+          <span><i class="dot" style="background:#f59e0b"></i>Вражеский Офицер</span>
+          <span><i class="dot" style="background:#a855f7"></i>Парный Мусоу</span>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-mini accent" id="triggerMusouBtn">⚡ Запустить Парный Мусоу</button>
+          <button class="btn-mini" id="resetPreviewBtn">↻ Сбросить волну</button>
+        </div>
+      </div>
+      <canvas id="battlePreview" width="1060" height="290"></canvas>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <span class="badge b-orange">Musou (Dynasty Warriors)</span>
+        <h3>Организованный фронт</h3>
+        <p>Волны идут строем, у врагов есть Офицеры с аурами, захват лагерей сдвигает линию фронта, а герои могут делать Парный Мусоу-ульт.</p>
+      </div>
+      <div class="card">
+        <span class="badge b-blue">Castle Fight</span>
+        <h3>Комбо-бараки</h3>
+        <p>На базе и в захваченных лагерях ставятся бараки в 1 кнопку. Напарник может добавить в твой барак свою стихию (Огонь / Лёд / Некро).</p>
+      </div>
+      <div class="card">
+        <span class="badge b-green">Megabonk (Megaslop)</span>
+        <h3>Низкий порог входа</h3>
+        <p>Чистые автоатаки, двойной прыжок, рывок, быстрые карточки прокачки. Никакого RTS-микро и 6-кнопочных комбо.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 2: CORE LOOP -->
+  <section class="slide" data-title="2. Core Loop">
+    <div class="slide-header">
+      <div class="eyebrow">Страница 2 • Главный игровой цикл</div>
+      <h1>Как играется один матч (10–15 минут)</h1>
+      <p class="subtitle">Чёткий 30–60-секундный цикл, где каждый бой на фронте сразу конвертируется в усиление вашей армии.</p>
+    </div>
+
+    <div class="flow">
+      <div class="flow-row">
+        <div class="node n-blue"><strong>1. Выход волны</strong><span>Синхронно на 2 линиях каждые 18 сек</span></div>
+        <div class="arrow">→</div>
+        <div class="node n-accent"><strong>2. Влёт во фронт</strong><span>Автоатаки + сбор опыта и золота</span></div>
+        <div class="arrow">→</div>
+        <div class="node n-gold"><strong>3. Фокус Офицера</strong><span>Убийство ломает мораль врага</span></div>
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="flow-row">
+        <div class="node n-green"><strong>4. Захват Лагеря</strong><span>Новая точка спавна + слот барака</span></div>
+        <div class="arrow">→</div>
+        <div class="node n-purple"><strong>5. Комбо-барак</strong><span>Игрок 1 строит, Игрок 2 добавляет мод</span></div>
+        <div class="arrow">→</div>
+        <div class="node n-blue"><strong>6. Карточка уровня</strong><span>Усилить Героя или Армию</span></div>
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="flow-row">
+        <div class="node n-enemy" style="max-width:460px;">
+          <strong>7. Финальный штурм Цитадели ИИ</strong>
+          <span>Оба передовых лагеря захвачены → падают ворота → выход Финального Генерала</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Почему это не скучно</h3>
+        <p>В отличие от обычного survivors-like, игрок всегда видит <strong>физический результат</strong> своих действий: фронт реально сдвигается, лагерь меняет цвет, а рядом с тобой бегут твои же усиленные солдаты.</p>
+      </div>
+      <div class="card">
+        <h3>Почему это не сложно</h3>
+        <p>Нет закупки 50 предметов, нет добивания крипов и нет управления юнитами рамкой. Игрок просто бежит туда, где жарко, и нажимает 1 кнопку у фундамента барака.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 3: FRONTLINE & MORALE -->
+  <section class="slide" data-title="3. Фронт и Мораль">
+    <div class="slide-header">
+      <div class="eyebrow">Страница 3 • Musou-логика</div>
+      <h1>Организованный фронт и система Морали</h1>
+      <p class="subtitle">Битва армий строится вокруг строя, вражеских офицеров и захвата передовых лагерей.</p>
+    </div>
+
+    <div class="flow">
+      <div class="flow-row">
+        <div class="node n-blue"><strong>Таймер волны (18 сек)</strong><span>Все бараки спавнят отряд разом</span></div>
+        <div class="arrow">→</div>
+        <div class="node"><strong>Строй отряда</strong><span>Щитоносцы → Лучники → Осадные</span></div>
+        <div class="arrow">→</div>
+        <div class="node n-accent"><strong>Линия столкновения</strong><span>Проверка: чей Офицер/Герой рядом?</span></div>
+      </div>
+      <div class="arrow-down">↓</div>
+      <div class="flow-row">
+        <div class="node n-enemy">
+          <strong>Жив вражеский Офицер</strong>
+          <span>Враги держат строй (+броня) и продавливают линию</span>
+        </div>
+        <div class="node n-green">
+          <strong>Офицер убит игроками</strong>
+          <span>СЛОМ МОРАЛИ: враги теряют броню, ваши крипы ускоряются и пушат Лагерь</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>Герой как Знаменосец</h3>
+        <p>Находясь рядом со своими крипами, герой автоматически раздаёт им пассивную ауру (урон или броня). Чем ближе к фронту — тем сильнее армия.</p>
+      </div>
+      <div class="card">
+        <h3>Лагеря = Точки закрепления</h3>
+        <p>На каждой линии по 2 лагеря. Захваченный лагерь перекрашивается, спавнит подкрепление ближе к врагу и открывает быстрый трамплин/телепорт.</p>
+      </div>
+      <div class="card">
+        <h3>Центральное ущелье</h3>
+        <p>Между 2 линиями находится Алтарь Морали. Раз в 3 минуты там выходит элитный генерал — победа даёт +30% к силе армий на <strong>обеих</strong> линиях.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 4: BARRACKS & COMBOS -->
+  <section class="slide" data-title="4. Комбо-бараки">
+    <div class="slide-header">
+      <div class="eyebrow">Страница 4 • Castle Fight-логика</div>
+      <h1>Бараки и Кооп-комбинации</h1>
+      <p class="subtitle">Главная социальная механика стройки: один игрок закладывает базу, второй превращает отряд в элитный комбо-юнит.</p>
+    </div>
+
+    <div class="flow">
+      <div class="flow-row">
+        <div class="node n-blue"><strong>Игрок 1 жмёт F на слоте</strong><span>Ставит базовый барак (например, Щитоносцы)</span></div>
+        <div class="arrow">+</div>
+        <div class="node n-orange n-accent"><strong>Игрок 2 жмёт F там же</strong><span>Вливает свой стихийный мод (Огонь / Лёд / Некро)</span></div>
+        <div class="arrow">=</div>
+        <div class="node n-purple"><strong>КОМБО-БАРАК</strong><span>Выходят Огненные Паладины с аурой горения</span></div>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Базовый барак (Игрок 1)</th>
+          <th>+ Мод Огня (Игрок 2)</th>
+          <th>+ Мод Льда (Игрок 2)</th>
+          <th>+ Мод Некро / Вампиризма (Игрок 2)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Казарма Щитоносцев</strong><br>Держат линию фронта</td>
+          <td><strong>Огненные Стражи</strong><br>Поджигают врагов в ближнем бою</td>
+          <td><strong>Ледяная Стена</strong><br>Замедляют всех атакующих</td>
+          <td><strong>Кровавые Рыцари</strong><br>Лечатся от нанесённого урона</td>
+        </tr>
+        <tr>
+          <td><strong>Стрельбище Лучников</strong><br>Урон из-за спин танков</td>
+          <td><strong>Поджигатели</strong><br>Взрывные стрелы по площади</td>
+          <td><strong>Морозные Снайперы</strong><br>Замораживают вражеских офицеров</td>
+          <td><strong>Чумные Лучники</strong><br>Накладывают яд на толпу</td>
+        </tr>
+        <tr>
+          <td><strong>Осадная Мастерская</strong><br>Быстро сносят лагеря</td>
+          <td><strong>Огненная Катапульта</strong><br>Оставляет горящую землю</td>
+          <td><strong>Ледяной Таран</strong><br>Ломает щиты офицеров и ворот</td>
+          <td><strong>Костяной Голем</strong><br>При смерти распадается на скелетов</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SLIDE 5: CO-OP & JOINT MUSOU -->
+  <section class="slide" data-title="5. Кооп и Связки">
+    <div class="slide-header">
+      <div class="eyebrow">Страница 5 • Взаимодействие игроков</div>
+      <h1>Как игроки «соединяются» и помогают друг другу</h1>
+      <p class="subtitle">Четыре простые механики, из-за которых играть вместе намного выгоднее и веселее, чем в одиночку.</p>
+    </div>
+
+    <div class="flow">
+      <div class="flow-row">
+        <div class="node n-blue"><strong>Убийство толп</strong><span>Копится шкала Мусоу (0–100%)</span></div>
+        <div class="arrow">→</div>
+        <div class="node n-accent"><strong>Игрок 1 жмёт Ульт</strong><span>Проверка союзника в радиусе 12 м</span></div>
+        <div class="arrow">→</div>
+        <div class="node n-purple"><strong>Окно 2 сек: Соединение!</strong><span>Между игроками вспыхивает энерго-луч</span></div>
+        <div class="arrow">→</div>
+        <div class="node n-gold"><strong>ПАРНЫЙ МУСОУ</strong><span>Снос волны + слом щита Офицера + бафф крипов</span></div>
+      </div>
+    </div>
+
+    <div class="grid-3">
+      <div class="card">
+        <span class="badge b-blue">Мобильность</span>
+        <h3>Рывок к напарнику</h3>
+        <p>КД 25 сек. Перекидывает героя по дуге прямо к союзнику (даже на другую линию) с ударной волной при приземлении — мгновенное спасение просевшего фронта.</p>
+      </div>
+      <div class="card">
+        <span class="badge b-gold">Общая экономика</span>
+        <h3>Кузня Титана на базе</h3>
+        <p>Любой игрок скидывает лишнее золото в общий котёл. На 100% на выбранную линию выходит <strong>Осадный Титан</strong>, который проламывает вражеские лагеря.</p>
+      </div>
+      <div class="card">
+        <span class="badge b-green">Из Megaslop</span>
+        <h3>Базовая выручка</h3>
+        <p>Щит ближайшему союзнику (<span class="kbd">R</span>), лечение отряда (<span class="kbd">Q</span>), поднятие павшего и быстрый пинг точки (<span class="kbd">G</span>).</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 6: COMBAT & PROGRESSION -->
+  <section class="slide" data-title="6. Боёвка и Билд">
+    <div class="slide-header">
+      <div class="eyebrow">Страница 6 • Megabonk-темп</div>
+      <h1>Боёвка, управление и прокачка</h1>
+      <p class="subtitle">Сохраняем лёгкость и сочность текущего Megaslop: все базовые атаки автоматические, фокус на позиционировании и выборе билда.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>Управление героя</h3>
+        <ul>
+          <li><span class="kbd">WASD</span> + мышь — движение и камера</li>
+          <li><span class="kbd">Пробел</span> ×2 — двойной прыжок (перепрыгивать строй врагов к их магам)</li>
+          <li><span class="kbd">Shift</span> / <span class="kbd">ПКМ</span> — рывок с неуязвимостью и раскидыванием мелких врагов</li>
+          <li><strong>Автоатаки</strong> — всё оружие героя бьёт автоматически</li>
+          <li><span class="kbd">F</span> — построить/улучшить барак, трамплин, алтарь</li>
+          <li><span class="kbd">Q</span> / <span class="kbd">R</span> — лечение и щит союзникам</li>
+          <li><span class="kbd">C</span> / <span class="kbd">V</span> — Парный Мусоу и Рывок к напарнику</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <h3>Карточки уровня: «Герой vs Командир»</h3>
+        <p>При каждом повышении уровня выпадает выбор 1 из 3 карточек. Игрок сам решает свою роль в матче:</p>
+        <ul>
+          <li><strong style="color:#7dd3fc">Ветка Героя:</strong> новое авто-оружие, скорость атаки, урон по офицерам, быстрый набор шкалы Мусоу.</li>
+          <li><strong style="color:#86efac">Ветка Командира:</strong> +HP твоим крипам, быстрее спавн бараков, сильнее аура знаменосца, скидка на постройку.</li>
+        </ul>
+        <p style="margin-top:6px;">В коопе естественно появляются роли: один качает «мясорубку» для вырезания офицеров, второй разгоняет армию.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDE 7: MATCH TIMELINE -->
+  <section class="slide" data-title="7. Таймлайн">
+    <div class="slide-header">
+      <div class="eyebrow">Страница 7 • Темп матча</div>
+      <h1>Эскалация боя: от 00:00 до 15:00</h1>
+      <p class="subtitle">Чёткая драматургия забега без затягивания — каждые 3–4 минуты появляется новая угроза и новая возможность.</p>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width:15%">Время</th>
+          <th style="width:22%">Фаза</th>
+          <th style="width:35%">Что происходит на карте</th>
+          <th style="width:28%">Цель команды</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>00:00 – 03:00</strong></td>
+          <td><span class="badge b-green">1. Разведка</span></td>
+          <td>Идут базовые волны пехоты. Игроки берут первые уровни и ставят по 1 бараку на линиях.</td>
+          <td>Захватить первые передовые лагеря и удержать строй.</td>
+        </tr>
+        <tr>
+          <td><strong>03:00 – 07:00</strong></td>
+          <td><span class="badge b-blue">2. Офицеры и Комбо</span></td>
+          <td>У ИИ выходят Офицеры с аурами и осадные юниты. Открывается Центральный алтарь.</td>
+          <td>Собрать комбо-бараки, вырезать офицеров, забрать Центр.</td>
+        </tr>
+        <tr>
+          <td><strong>07:00 – 11:00</strong></td>
+          <td><span class="badge b-orange">3. Тотальная война</span></td>
+          <td>Усиленные волны ИИ с двух сторон одновременно + элитный Мини-босс на одной из линий.</td>
+          <td>Перекидываться рывком, жать Парный Мусоу, выпустить Титана.</td>
+        </tr>
+        <tr>
+          <td><strong>11:00 – 15:00</strong></td>
+          <td><span class="badge b-purple">4. Штурм Цитадели</span></td>
+          <td>При захвате обоих передовых лагерей падают ворота базы ИИ. Выходит Финальный Генерал.</td>
+          <td>Убить Генерала и добить Цитадель ИИ.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SLIDE 8: MVP SCOPE -->
+  <section class="slide" data-title="8. MVP">
+    <div class="slide-header">
+      <div class="eyebrow">Страница 8 • План первого прототипа</div>
+      <h1>MVP-скоуп поверх текущего Megaslop</h1>
+      <p class="subtitle">Минимальный набор, чтобы быстро собрать играбельный билд и проверить фан от гибрида.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <span class="badge b-green">Уже есть (переиспользуем)</span>
+        <h3>База Megaslop</h3>
+        <ul>
+          <li>Сетевая игра на 1–4 игроков (LAN + Unity Relay)</li>
+          <li>Герои, автоатаки, прыжки, рывки и физика толпы</li>
+          <li>Система опыта, золота и карточек прокачки</li>
+          <li>Базовые кооп-навыки: хил (<span class="kbd">Q</span>), щит (<span class="kbd">R</span>), пинг (<span class="kbd">G</span>), поднятие павшего</li>
+        </ul>
+      </div>
+
+      <div class="card">
+        <span class="badge b-orange">Нужно добавить в прототип</span>
+        <h3>Новое ядро Frontline</h3>
+        <ul>
+          <li><strong>Карта:</strong> 2 линии + центр, 4 лагеря, база игроков и база ИИ</li>
+          <li><strong>3 типа юнитов:</strong> Щитоносец, Лучник, Офицер с аурой морали</li>
+          <li><strong>Бараки:</strong> 2 базовых + 2 комбо-мода (Огонь / Лёд)</li>
+          <li><strong>Кооп-фишки:</strong> синхронный спавн, перекраска лагерей, Парный Мусоу и Рывок к напарнику</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="hint">Навигация: стрелки <span class="kbd">←</span> <span class="kbd">→</span> или кнопки сверху</div>
+  <div class="controls">
+    <button class="btn-nav" id="prevBtn">← Назад</button>
+    <button class="btn-nav primary" id="nextBtn">Далее →</button>
+  </div>
+</footer>
+
+<script>
+  // --- Slide Navigation ---
+  const slides = Array.from(document.querySelectorAll('.slide'));
+  const navPills = document.getElementById('navPills');
+  const pageCounter = document.getElementById('pageCounter');
+  const prevBtn = document.getElementById('prevBtn');
+  const nextBtn = document.getElementById('nextBtn');
+  let current = 0;
+
+  slides.forEach((s, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'nav-pill' + (i === 0 ? ' active' : '');
+    btn.textContent = s.dataset.title || `Стр. ${i + 1}`;
+    btn.onclick = () => goTo(i);
+    navPills.appendChild(btn);
+  });
+
+  function goTo(index) {
+    current = Math.max(0, Math.min(slides.length - 1, index));
+    slides.forEach((s, i) => s.classList.toggle('active', i === current));
+    Array.from(navPills.children).forEach((p, i) => p.classList.toggle('active', i === current));
+    pageCounter.textContent = `${current + 1} / ${slides.length}`;
+    prevBtn.disabled = current === 0;
+    nextBtn.disabled = current === slides.length - 1;
+  }
+
+  prevBtn.onclick = () => goTo(current - 1);
+  nextBtn.onclick = () => goTo(current + 1);
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') goTo(current + 1);
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') goTo(current - 1);
+  });
+  goTo(0);
+
+  // --- Interactive Live Battle Preview (Slide 1) ---
+  const canvas = document.getElementById('battlePreview');
+  const ctx = canvas.getContext('2d');
+  let units = [];
+  let musouTimer = 0;
+  let tick = 0;
+
+  const lanes = [85, 205];
+  const heroes = [
+    { x: 430, y: 85, lane: 0, phase: 0 },
+    { x: 460, y: 205, lane: 1, phase: 1.8 }
+  ];
+
+  function spawnWave() {
+    lanes.forEach((ly, li) => {
+      for (let i = 0; i < 6; i++) {
+        units.push({
+          side: 'ally',
+          x: 95 + (i % 3) * 14,
+          y: ly + (i < 3 ? -12 : 12) + (Math.random() * 6 - 3),
+          lane: li,
+          hp: 30,
+          r: 4.5
+        });
+        units.push({
+          side: 'enemy',
+          x: 965 - (i % 3) * 14,
+          y: ly + (i < 3 ? -12 : 12) + (Math.random() * 6 - 3),
+          lane: li,
+          hp: 30,
+          r: 4.5,
+          officer: i === 0
+        });
+      }
+    });
+  }
+
+  function resetPreview() {
+    units = [];
+    musouTimer = 0;
+    spawnWave();
+  }
+
+  document.getElementById('triggerMusouBtn').onclick = () => {
+    musouTimer = 70;
+    units.forEach(u => {
+      if (u.side === 'enemy' && Math.abs(u.x - 530) < 220) {
+        u.hp -= 40;
+      }
+    });
+  };
+  document.getElementById('resetPreviewBtn').onclick = resetPreview;
+
+  resetPreview();
+
+  function loop() {
+    tick++;
+    if (tick % 160 === 0 && units.length < 90) spawnWave();
+
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Draw lanes
+    ctx.strokeStyle = '#1f2940';
+    ctx.lineWidth = 38;
+    ctx.lineCap = 'round';
+    lanes.forEach(ly => {
+      ctx.beginPath();
+      ctx.moveTo(90, ly);
+      ctx.lineTo(970, ly);
+      ctx.stroke();
+    });
+
+    // Center pass
+    ctx.strokeStyle = '#1a2338';
+    ctx.lineWidth = 24;
+    ctx.beginPath();
+    ctx.moveTo(530, 85);
+    ctx.lineTo(530, 205);
+    ctx.stroke();
+
+    // Bases
+    ctx.fillStyle = 'rgba(34, 197, 94, 0.2)';
+    ctx.strokeStyle = '#22c55e';
+    ctx.lineWidth = 2;
+    ctx.fillRect(24, 55, 62, 180);
+    ctx.strokeRect(24, 55, 62, 180);
+
+    ctx.fillStyle = 'rgba(239, 68, 68, 0.2)';
+    ctx.strokeStyle = '#ef4444';
+    ctx.fillRect(974, 55, 62, 180);
+    ctx.strokeRect(974, 55, 62, 180);
+
+    // Camps
+    [290, 770].forEach((cx, idx) => {
+      lanes.forEach(ly => {
+        ctx.beginPath();
+        ctx.arc(cx, ly, 16, 0, Math.PI * 2);
+        ctx.fillStyle = idx === 0 ? 'rgba(34,197,94,0.18)' : 'rgba(239,68,68,0.18)';
+        ctx.fill();
+        ctx.strokeStyle = idx === 0 ? '#22c55e' : '#ef4444';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      });
+    });
+
+    // Center Altar
+    ctx.beginPath();
+    ctx.arc(530, 145, 18, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(245,158,11,0.15)';
+    ctx.fill();
+    ctx.strokeStyle = '#f59e0b';
+    ctx.stroke();
+
+    // Labels
+    ctx.fillStyle = '#93a1be';
+    ctx.font = 'bold 11px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('БАЗА', 55, 149);
+    ctx.fillText('ИИ', 1005, 149);
+    ctx.fillText('ЦЕНТР', 530, 149);
+
+    // Update & draw units
+    units.forEach(u => {
+      const targetX = u.side === 'ally' ? 515 : 545;
+      const dx = targetX - u.x;
+      if (Math.abs(dx) > 12) {
+        u.x += Math.sign(dx) * (u.officer ? 0.55 : 0.75);
+      } else {
+        u.x += (Math.random() - 0.5) * 1.1;
+        u.hp -= 0.12;
+      }
+
+      ctx.beginPath();
+      ctx.arc(u.x, u.y, u.officer ? 8 : u.r, 0, Math.PI * 2);
+      ctx.fillStyle = u.officer ? '#f59e0b' : (u.side === 'ally' ? '#22c55e' : '#ef4444');
+      ctx.fill();
+      if (u.officer) {
+        ctx.strokeStyle = '#fff';
+        ctx.lineWidth = 1.5;
+        ctx.stroke();
+      }
+    });
+    units = units.filter(u => u.hp > 0);
+
+    // Heroes
+    heroes.forEach((h, i) => {
+      h.phase += 0.04;
+      h.x = 490 + Math.sin(h.phase) * 45;
+      h.y = lanes[i] + Math.cos(h.phase * 1.4) * 10;
+
+      // Auto-attack ring
+      ctx.beginPath();
+      ctx.arc(h.x, h.y, 24 + Math.sin(h.phase * 3) * 4, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.35)';
+      ctx.lineWidth = 1.5;
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(h.x, h.y, 8, 0, Math.PI * 2);
+      ctx.fillStyle = '#38bdf8';
+      ctx.fill();
+      ctx.strokeStyle = '#fff';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+    });
+
+    // Joint Musou beam effect
+    if (musouTimer > 0) {
+      musouTimer--;
+      const alpha = musouTimer / 70;
+      ctx.save();
+      ctx.strokeStyle = `rgba(168, 85, 247, ${alpha})`;
+      ctx.lineWidth = 10 * alpha + 3;
+      ctx.shadowColor = '#a855f7';
+      ctx.shadowBlur = 20;
+      ctx.beginPath();
+      ctx.moveTo(heroes[0].x, heroes[0].y);
+      ctx.lineTo(heroes[1].x, heroes[1].y);
+      ctx.stroke();
+
+      ctx.fillStyle = `rgba(168, 85, 247, ${alpha * 0.22})`;
+      ctx.beginPath();
+      ctx.arc(520, 145, (70 - musouTimer) * 4.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    requestAnimationFrame(loop);
+  }
+  loop();
+</script>
+</body>
+</html>
