@@ -412,10 +412,10 @@
     }
     .build-grid {
       display: grid;
-      grid-template-columns: repeat(10, minmax(36px, 1fr));
-      gap: 5px;
+      grid-template-columns: repeat(5, minmax(56px, 1fr));
+      gap: 7px;
       flex: 1;
-      max-width: 560px;
+      max-width: 340px;
     }
     .lane-tag {
       font-size: 10.5px;
@@ -426,8 +426,8 @@
     }
     .cell {
       aspect-ratio: 1 / 1;
-      min-height: 36px;
-      border-radius: 6px;
+      min-height: 54px;
+      border-radius: 8px;
       border: 1px solid #1f2940;
       background: rgba(20, 25, 38, 0.75);
       display: flex;
@@ -527,30 +527,30 @@
   <div class="brand">
     <span class="brand-dot"></span>
     MEGASLOP: FRONTLINE
-    <span class="badge b-blue" style="font-size:10px; padding:2px 7px;">v1.3</span>
+    <span class="badge b-blue" style="font-size:10px; padding:2px 7px;">v2.0</span>
   </div>
   <div class="nav-pills" id="navPills"></div>
-  <div class="page-counter" id="pageCounter">1 / 8</div>
+  <div class="page-counter" id="pageCounter">1 / 9</div>
 </header>
 
 <main>
   <!-- SLIDE 1: CONCEPT & LIVE PREVIEW -->
   <section class="slide active" data-title="1. Превью">
     <div class="slide-header">
-      <div class="eyebrow">Страница 1 • Концепт и живое превью</div>
-      <h1>Musou × Castle Fight × Megabonk</h1>
+      <div class="eyebrow">Страница 1 • Концепт v2.0 и живое превью</div>
+      <h1>Tactical Round Battler × TABS × Musou</h1>
       <p class="subtitle">
-        Кооп-экшен на 1–4 игроков против ИИ (до 30 минут). <strong>70% успеха — стройка и мутации армии на сетке 10×10</strong>, <strong>30% — действия героев</strong> в масштабной битве на 2 линиях.
+        Кооп на 1–4 игроков против ИИ: <strong>6 тактических раундов</strong> (3 командных сердца). <strong>70% успеха — контр-плей на сетке 5×5 (2×1×2) и Хозяйство [H]</strong>, <strong>30% — герои в TABS-битве на 3 линиях</strong> с передними щитами и уворачиваемыми снарядами.
       </p>
     </div>
 
     <div class="preview-wrap">
       <div class="preview-toolbar">
         <div class="legend">
-          <span><i class="dot" style="background:#22c55e"></i>Ваши отряды</span>
-          <span><i class="dot" style="background:#ef4444"></i>Армия ИИ</span>
-          <span><i class="dot" style="background:#38bdf8"></i>Герои (автоатаки)</span>
-          <span><i class="dot" style="background:#f59e0b"></i>Вражеский Офицер</span>
+          <span><i class="dot" style="background:#22c55e"></i>Отряды ×2 (не стакаются)</span>
+          <span><i class="dot" style="background:#ef4444"></i>Армия ИИ (+14%)</span>
+          <span><i class="dot" style="background:#60a5fa"></i>Передние щиты (55%)</span>
+          <span><i class="dot" style="background:#f59e0b"></i>Стрелы / Ядра / Офицер</span>
           <span><i class="dot" style="background:#a855f7"></i>Парный Мусоу</span>
         </div>
         <div style="display:flex; gap:8px;">
@@ -563,131 +563,131 @@
 
     <div class="grid-3">
       <div class="card">
-        <span class="badge b-orange">Musou (Dynasty Warriors)</span>
-        <h3>Организованный фронт и 2400 юнитов</h3>
-        <p>Базы на возвышенности (+9 м) с панорамным обзором, густой центральный лес в низине, фаланги KayKit по 8 в ряду, AoE-удары с разлётом врагов и Парный Мусоу.</p>
+        <span class="badge b-orange">TABS × Musou (Бой)</span>
+        <h3>Не-стакинг, щиты и баллистика</h3>
+        <p>Бойцы не слипаются в точку (честный корпус), <strong>передние щиты</strong> блокируют 55% урона в дуге ±75°, а <strong>стрелы, магия и ядра</strong> летят по траектории — от них можно увернуться рывком!</p>
       </div>
       <div class="card">
-        <span class="badge b-blue">Castle Fight × AoW4 (70%)</span>
-        <h3>30 домов, сетка 10×10 и Мутации</h3>
-        <p>Каждый получает 6 случайных домов (Тир 1–3). Стройка только из спец-точек: жилы энергии, слияние ★→★★★, Гильдии и расовые мутации с напарником.</p>
+        <span class="badge b-blue">Контр-плей 5×5 (70%)</span>
+        <h3>3 линии, ×2 отряды и Хозяйство [H]</h3>
+        <p>Перед раундом видна разведка ИИ (+14%). Сетка <strong>5×5 (2 Верх / 1 Центр / 2 Низ)</strong>, отряды ×2, именные Офицеры + шахты золота/камня, рабочие, заграждения, башни и катапульты.</p>
       </div>
       <div class="card">
-        <span class="badge b-green">Megabonk / Megaslop (30%)</span>
-        <h3>Герои-катализаторы</h3>
-        <p>Чистые автоатаки, двойной прыжок, рывок, быстрые карточки. Герои не сносят Цитадель в соло — они вырезают офицеров и создают окна для армии.</p>
+        <span class="badge b-green">Megabonk / Co-op (30%)</span>
+        <h3>Раундовая пауза без вайпа</h3>
+        <p>Автоатаки, общие сферы опыта, уворот от залпов. Между раундами поле <strong>ставится на паузу</strong> без полного обнуления, а награда раунда делится пополам с переносом остатка.</p>
       </div>
     </div>
   </section>
 
   <!-- SLIDE 2: CORE LOOP -->
-  <section class="slide" data-title="2. Core Loop">
+  <section class="slide" data-title="2. Раунды и Цикл">
     <div class="slide-header">
-      <div class="eyebrow">Страница 2 • Главный игровой цикл</div>
-      <h1>Как играется один матч (до 30 минут)</h1>
-      <p class="subtitle">Чёткий 30–60-секундный цикл, где каждый бой на фронте сразу конвертируется в усиление вашей армии.</p>
+      <div class="eyebrow">Страница 2 • Раундовый цикл (Prep ↔ Battle ↔ Round End)</div>
+      <h1>Как играются 6 раундов без столов и лагерей</h1>
+      <p class="subtitle">Чёткий тактический ритм: разведка врага → расстановка контр-плея на 5×5 → битва до сноса одной из Цитаделей → пауза фронта.</p>
     </div>
 
     <div class="flow">
       <div class="flow-row">
-        <div class="node n-blue"><strong>1. Выход волны</strong><span>Синхронно на 2 линиях каждые 14 сек</span></div>
+        <div class="node n-blue"><strong>1. Фаза Prep (45с или «В БОЙ!»)</strong><span>Разведка ИИ (+14%) и Именной Офицер раунда</span></div>
         <div class="arrow">→</div>
-        <div class="node n-accent"><strong>2. Влёт во фронт</strong><span>Автоатаки + сбор опыта и золота</span></div>
+        <div class="node n-purple"><strong>2. Кооп-стройка 5×5 [F] + [P] + [H]</strong><span>2 Верх / 1 Центр / 2 Низ, Лавка и Хозяйство</span></div>
         <div class="arrow">→</div>
-        <div class="node n-gold"><strong>3. Фокус Офицера</strong><span>Убийство ломает мораль врага</span></div>
+        <div class="node n-accent"><strong>3. Бой по 3 линиям (Battle)</strong><span>Подкрепления каждые 22с + активный герой</span></div>
       </div>
       <div class="arrow-down">↓</div>
       <div class="flow-row">
-        <div class="node n-green"><strong>4. Захват Лагеря</strong><span>Новая точка спавна + слот барака</span></div>
+        <div class="node n-gold"><strong>4. Падение Цитадели</strong><span>Конец раунда при сносе Цитадели (3500 HP на старте)</span></div>
         <div class="arrow">→</div>
-        <div class="node n-purple"><strong>5. Сетка 10×10 (у спец-точки F)</strong><span>Жилы, Слияние ★→★★★, Мутация AoW4 / Квартал 2×2</span></div>
+        <div class="node n-green"><strong>5. Пауза поля без вайпа</strong><span>Выжившие отряды, сферы XP и сетка 5×5 сохраняются</span></div>
         <div class="arrow">→</div>
-        <div class="node n-blue"><strong>6. Карточка уровня</strong><span>Усилить Героя или Армию</span></div>
+        <div class="node n-enemy"><strong>6. Награда 50/50 + Эволюция</strong><span>Золото пополам (остаток копится), Офицер растёт в ранге</span></div>
       </div>
       <div class="arrow-down">↓</div>
       <div class="flow-row">
-        <div class="node n-enemy" style="max-width:460px;">
-          <strong>7. Финальный штурм Цитадели ИИ</strong>
-          <span>Оба передовых лагеря захвачены → падают ворота → выход Финального Генерала</span>
+        <div class="node n-gold" style="max-width:520px;">
+          <strong>7. Финал на Раунде 6 (или потеря 3 сердец)</strong>
+          <span>Потеря своей Цитадели отнимает 1 сердце команды (из 3), павшая база ремонтируется и схватка продолжается</span>
         </div>
       </div>
     </div>
 
     <div class="grid-2">
       <div class="card">
-        <h3>Почему это не скучно</h3>
-        <p>В отличие от обычного survivors-like, игрок всегда видит <strong>физический результат</strong> своих действий: фронт реально сдвигается, лагерь меняет цвет, а рядом с тобой бегут твои же усиленные солдаты.</p>
+        <h3>Почему убрали столы и захват лагерей</h3>
+        <p>Чтобы не бегать к спец-точкам под таймер: расстановка <strong>5×5 [F]</strong> открывается для всей команды в перерыве между раундами, а <strong>Лавка [P]</strong> и <strong>Хозяйство [H]</strong> доступны как в Prep, так и внутри боя.</p>
       </div>
       <div class="card">
-        <h3>Почему это не сложно</h3>
-        <p>Нет закупки 50 предметов, нет добивания крипов и нет управления юнитами рамкой. Игрок просто бежит туда, где жарко, и нажимает 1 кнопку у фундамента барака.</p>
+        <h3>Награда пополам и накопление</h3>
+        <p>Призовое золото после раунда делится ровно пополам на команду, но не сгорает — его можно копить под дорогие Тир-2/Тир-3 дома, глобальный Барабан Войны или осадные катапульты.</p>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 3: FRONTLINE & MORALE -->
-  <section class="slide" data-title="3. Фронт и Мораль">
+  <!-- SLIDE 3: TABS BATTLE SIMULATION -->
+  <section class="slide" data-title="3. TABS и Фронт">
     <div class="slide-header">
-      <div class="eyebrow">Страница 3 • Musou-логика</div>
-      <h1>Организованный фронт и система Морали</h1>
-      <p class="subtitle">Битва армий строится вокруг строя, вражеских офицеров и захвата передовых лагерей.</p>
+      <div class="eyebrow">Страница 3 • Симуляция боя в духе TABS</div>
+      <h1>Не-стакинг, передние щиты и уворот от снарядов</h1>
+      <p class="subtitle">Ушли от слипшихся толп и мгновенного хитскана к читаемой физике столкновения армий по 3 равноправным дорогам.</p>
     </div>
 
     <div class="flow">
       <div class="flow-row">
-        <div class="node n-blue"><strong>Таймер волны (14 сек)</strong><span>Все дома 10×10 спавнят фаланги разом</span></div>
+        <div class="node n-blue"><strong>Личный корпус (Не-стакинг)</strong><span>2D Spatial Hash отталкивает каждого бойца по Scale</span></div>
         <div class="arrow">→</div>
-        <div class="node"><strong>Строй отряда</strong><span>Щитоносцы → Лучники → Осадные</span></div>
+        <div class="node n-green"><strong>Передний щит (±75°)</strong><span>Танки гасят 55% лобовых атак и стрел</span></div>
         <div class="arrow">→</div>
-        <div class="node n-accent"><strong>Линия столкновения</strong><span>Проверка: чей Офицер/Герой рядом?</span></div>
+        <div class="node n-gold"><strong>Уворачиваемые снаряды</strong><span>Arrow / MagicOrb / SiegeBoulder летят по дуге</span></div>
       </div>
       <div class="arrow-down">↓</div>
       <div class="flow-row">
-        <div class="node n-enemy">
-          <strong>Жив вражеский Офицер</strong>
-          <span>Враги держат строй (+броня) и продавливают линию</span>
+        <div class="node n-purple">
+          <strong>Тактический обход щитов</strong>
+          <span>Бейте танков с фланга, в спину или магией/осадными ядрами</span>
         </div>
-        <div class="node n-green">
-          <strong>Офицер убит игроками</strong>
-          <span>СЛОМ МОРАЛИ: враги теряют броню, ваши крипы ускоряются и пушат Лагерь</span>
+        <div class="node n-accent">
+          <strong>Герои тоже ловят залпы</strong>
+          <span>От стрел лучников и ядр (взрыв 6.5 м) можно уйти рывком [Shift/ПКМ]</span>
         </div>
       </div>
     </div>
 
     <div class="grid-3">
       <div class="card">
-        <h3>Герой как Знаменосец</h3>
-        <p>Находясь рядом со своими крипами, герой автоматически раздаёт им пассивную ауру (урон или броня). Чем ближе к фронту — тем сильнее армия.</p>
+        <h3>3 равноправные дороги</h3>
+        <p><strong>Верхняя (+62 м)</strong>, <strong>Центр (0 м)</strong> и <strong>Нижняя (−62 м)</strong> разделены двумя лесными полосами. В центральной линии больше нет развилки — чистый прямой прорыв!</p>
       </div>
       <div class="card">
-        <h3>Лагеря = Точки закрепления</h3>
-        <p>На каждой линии по 2 лагеря. Захваченный лагерь перекрашивается, спавнит подкрепление ближе к врагу и открывает быстрый трамплин/телепорт.</p>
+        <h3>Отряды ×2 + физика разлёта</h3>
+        <p>Каждый слот сетки 5×5 спавнит удвоенный отряд (32–40 бойцов Т1), а тяжёлые удары, магические сферы и ядра разбрасывают солдат с баллистическим кувырком.</p>
       </div>
       <div class="card">
-        <h3>Центральное ущелье</h3>
-        <p>Между 2 линиями находится Алтарь Морали. Раз в 3 минуты там выходит элитный генерал — победа даёт +30% к силе армий на <strong>обеих</strong> линиях.</p>
+        <h3>Живой фронт между раундами</h3>
+        <p>При завершении раунда уцелевшие фаланги, сферы опыта и укрепления остаются на месте — к следующему раунду к ним присоединяются свежие подкрепления.</p>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 4: 6 HOUSES, TIERS & AOW4 MUTATIONS -->
-  <section class="slide" data-title="4. Дома и Мутации">
+  <!-- SLIDE 4: 5x5 GRID, HOUSES & AOW4 MUTATIONS -->
+  <section class="slide" data-title="4. Сетка 5×5 и Мутации">
     <div class="slide-header">
       <div class="eyebrow">Страница 4 • Castle Fight × Age of Wonders 4</div>
-      <h1>30 домов, сетка 10×10 и Мутации рас</h1>
-      <p class="subtitle">Общий пул: <strong>30 домов</strong> (15 Тир-1, 10 Тир-2, 5 Тир-3) → каждому игроку выпадают <strong>6 случайных</strong>. Стройка на <strong>сетке 10×10 клеток</strong> — доступ <strong>только из спец-точек</strong> (<span class="kbd">F</span> у Стола Командира на базе или у Знамени лагеря).</p>
+      <h1>Сетка 5×5 (2×1×2), отряды ×2 и Мутации рас</h1>
+      <p class="subtitle">Пул <strong>30 домов</strong> (15 Т1, 10 Т2, 5 Т3) → 6 случайных карт на игрока. В <strong>Prep-фазе (<span class="kbd">F</span>)</strong> открывается компактная иконочная сетка <strong>5×5</strong> с инспектором и разведкой ИИ.</p>
     </div>
 
     <div class="build-ui">
       <div class="build-topbar">
-        <span><strong>Интерактивная сетка 10×10 (вид сверху по <span class="kbd">F</span>):</strong> <strong style="color:#fcd34d">★ Жилы энергии</strong>, синий — твой дом, оранжевый — напарник, <strong style="color:#d8b4fe">фиолетовый — мутация</strong>.</span>
-        <span class="badge b-purple">Жилы • Слияние ★→★★★ • Гильдия vs Мутация</span>
+        <span><strong>Интерактивная сетка 5×5 (2×1×2, клик — поставить/убрать):</strong> <strong style="color:#fcd34d">★ 2 жилы</strong>, синий — ваш дом, оранжевый — напарник, <strong style="color:#d8b4fe">фиол. — мутация / 2×2</strong>.</span>
+        <span class="badge b-purple">2× Отряды • Слияние ★→★★★ • Контр-плей</span>
       </div>
       <div class="build-grid-wrap">
         <div class="lane-sidebar">
-          <div class="lane-tag">↑ Верхняя<br>(ряды 1–3)</div>
-          <div class="lane-tag">↔ Центр<br>(ряды 4–7)</div>
-          <div class="lane-tag">↓ Нижняя<br>(ряды 8–10)</div>
+          <div class="lane-tag">↑ Верх<br>(ряды 1–2)</div>
+          <div class="lane-tag">→ Центр<br>(ряд 3)</div>
+          <div class="lane-tag">↓ Низ<br>(ряды 4–5)</div>
         </div>
         <div class="build-grid" id="buildGrid"></div>
       </div>
@@ -696,29 +696,29 @@
 
     <div class="grid-3">
       <div class="card">
-        <span class="badge b-green">Пул 30 домов → 6 игроку</span>
-        <h3>6 рас × 5 домов (Тир 1–3)</h3>
-        <p><strong>Расы:</strong> Люди, Нежить, Демоны, Споровики, Кристальные, Механизмы. На старте выдаётся <strong>3× Тир-1</strong> (основа), <strong>2× Тир-2</strong> (спецы), <strong>1× Тир-3</strong> (козырь).</p>
+        <span class="badge b-green">Удвоенные фаланги ×2</span>
+        <h3>30 домов (6 в руке игрока)</h3>
+        <p>Базовый <code>SquadSize</code> увеличен вдвое: <strong>32–40 бойцов</strong> для Т1, <strong>16–24</strong> для Т2, <strong>8</strong> для Т3. Открытие по раундам: <strong>Т2 во 2-м</strong>, <strong>Т3 в 4-м раунде</strong>.</p>
       </div>
       <div class="card">
-        <span class="badge b-gold">Жилы + Слияние ★→★★★</span>
-        <h3>Энергия и Апгрейд</h3>
-        <p><strong>Жилы (Factorio):</strong> 3–4 жилы на сетке 10×10 дают перегрузку по цепочке домов. <strong>Слияние (TFT):</strong> 2 одинаковых дома рядом → ★★/★★★.</p>
+        <span class="badge b-gold">Иконочный Стол Командира</span>
+        <h3>Жилы, Слияние и Кнопка «В БОЙ!»</h3>
+        <p>Портреты юнитов с 3D-рендерами, 2 жилы энергии (+15% статы, +10g, +1 боец), слияние <strong>★→★★★ [M]</strong>, снос <strong>(+70%) [X]</strong>, быстрые кнопки по 3 линиям и старт раунда.</p>
       </div>
       <div class="card">
-        <span class="badge b-purple">Свои vs Чужие (Civ VI)</span>
+        <span class="badge b-purple">Кооп-соседство (Civ VI × AoW4)</span>
         <h3>Гильдия, Мутация и 2×2</h3>
-        <p>Свободная стройка по кнопкам <strong>[B] Строить / [M] Слить ★→★★★ / [X] Снести (+70%)</strong> + <strong>Живой Инспектор</strong> и кнопки кооп-экономики (Титан +100g / Другу +50g). Открытие Тир-2 в 06:00, Тир-3 в 14:00.</p>
+        <p>Соседний свой дом даёт <strong>Гильдию</strong> (+2 бойца), дом напарника — <strong>Мутацию расы</strong>, а смешанный квадрат <strong>2×2</strong> выпускает союзного Элитного Командира.</p>
       </div>
     </div>
 
     <div class="flow">
       <div class="flow-row">
-        <div class="node n-blue"><strong>Клетка [A1]: Игрок 1</strong><span>Ставит дом (напр. Рыцари Тир-2)</span></div>
+        <div class="node n-blue"><strong>Клетка [2,1]: Игрок 1</strong><span>Ставит дом (напр. Щитоносцы Т1)</span></div>
         <div class="arrow">↔</div>
-        <div class="node n-accent"><strong>Соседняя [A2]: Игрок 2</strong><span>Пристраивает рядом (Споровики Тир-1)</span></div>
+        <div class="node n-accent"><strong>Соседняя [3,1]: Игрок 2</strong><span>Пристраивает рядом (Споровики Т1)</span></div>
         <div class="arrow">=</div>
-        <div class="node n-purple"><strong>МУТАЦИЯ ОТРЯДА (AoW4)</strong><span>Грибные Паладины: визуал + пассивки обеих рас</span></div>
+        <div class="node n-purple"><strong>МУТАЦИЯ ОТРЯДА (AoW4)</strong><span>Грибная Фаланга: щит 55% + ядовитое облако при уроне</span></div>
       </div>
     </div>
 
@@ -734,22 +734,22 @@
         <tr>
           <td><strong>Рыцари (Тир-2)</strong></td>
           <td>+ <strong>Споровики (Тир-1)</strong></td>
-          <td><strong>Грибные Паладины</strong> — обрастают шляпками, при уроне выпускают ядовитое облако</td>
+          <td><strong>Грибные Паладины</strong> — шляпки, лобовой щит + ядовитое облако при ударе</td>
         </tr>
         <tr>
           <td><strong>Лучники (Тир-1)</strong></td>
           <td>+ <strong>Демоны (Тир-2)</strong></td>
-          <td><strong>Адские Снайперы</strong> — рога, горящая кожа, стрелы поджигают землю</td>
+          <td><strong>Адские Снайперы</strong> — баллистические стрелы с горением на земле</td>
         </tr>
         <tr>
           <td><strong>Големы (Тир-3)</strong></td>
           <td>+ <strong>Нежить (Тир-1)</strong></td>
-          <td><strong>Костяные Колоссы</strong> — собраны из черепов, воскрешают павших рядом крипов</td>
+          <td><strong>Костяные Колоссы</strong> — взрывные осадные удары + подъём павших</td>
         </tr>
         <tr>
           <td><strong>Щитоносцы (Тир-1)</strong></td>
           <td>+ <strong>Кристальные (Тир-2)</strong></td>
-          <td><strong>Алмазная Фаланга</strong> — кристальный панцирь, отражают часть урона обратно</td>
+          <td><strong>Алмазная Фаланга</strong> — щит 55% + отражение части урона обратно</td>
         </tr>
       </tbody>
     </table>
@@ -758,87 +758,80 @@
   <!-- SLIDE 5: CO-OP & JOINT MUSOU -->
   <section class="slide" data-title="5. Кооп и Связки">
     <div class="slide-header">
-      <div class="eyebrow">Страница 5 • Взаимодействие игроков</div>
-      <h1>Как игроки «соединяются» и помогают друг другу</h1>
-      <p class="subtitle">Четыре простые механики, из-за которых играть вместе намного выгоднее и веселее, чем в одиночку.</p>
+      <div class="eyebrow">Страница 5 • Кооп-синергии и экономика</div>
+      <h1>Как игроки планируют контр-плей и связки</h1>
+      <p class="subtitle">Вместо гонки к физическим точкам вся кооперация работает через общую разведку 5×5, передачу золота, сферы XP и Парный Мусоу.</p>
     </div>
 
     <div class="flow">
       <div class="flow-row">
-        <div class="node n-blue"><strong>Убийство толп</strong><span>Копится шкала Мусоу (0–100%)</span></div>
+        <div class="node n-blue"><strong>Снос толп героями</strong><span>Набирается шкала Мусоу (0–100%)</span></div>
         <div class="arrow">→</div>
-        <div class="node n-accent"><strong>Игрок 1 жмёт Ульт</strong><span>Проверка союзника в радиусе 12 м</span></div>
+        <div class="node n-accent"><strong>Игрок 1 жмёт [C]</strong><span>Проверка союзника рядом (12 м)</span></div>
         <div class="arrow">→</div>
-        <div class="node n-purple"><strong>Окно 2 сек: Соединение!</strong><span>Между игроками вспыхивает энерго-луч</span></div>
+        <div class="node n-purple"><strong>Окно 2 сек: Связка!</strong><span>Общий энерго-луч между героями</span></div>
         <div class="arrow">→</div>
-        <div class="node n-gold"><strong>ПАРНЫЙ МУСОУ</strong><span>Снос волны + слом щита Офицера + бафф крипов</span></div>
+        <div class="node n-gold"><strong>ПАРНЫЙ МУСОУ</strong><span>Слом щитов и Офицера + бафф союзников</span></div>
       </div>
     </div>
 
     <div class="grid-3">
       <div class="card">
-        <span class="badge b-blue">Роли 70/30</span>
-        <h3>Разведчик ↔ Архитектор</h3>
-        <p>Один держит фронт и пингует угрозы ИИ, второй у Стола Командира перестраивает сетку 10×10 под контр-мутацию. Плюс <strong>Рывок к напарнику</strong> (КД 25 сек).</p>
+        <span class="badge b-blue">Распределение 3 линий</span>
+        <h3>Совместный контр-плей 5×5</h3>
+        <p>Перед раундом оба игрока смотрят состав врага по 3 линиям, закрывают слабые ряды мутациями и делают <strong>Переброс к другу [V]</strong> на горящую линию.</p>
       </div>
       <div class="card">
-        <span class="badge b-gold">Общая экономика</span>
-        <h3>Инвестиции в Тир-3 и Титан</h3>
-        <p>Можно скинуть золото прямо в чужой дом на сетке для быстрого Тир-3 или в общий котёл <strong>Кузни Титана</strong>.</p>
+        <span class="badge b-gold">Общий котёл и Перевод</span>
+        <h3>Золото 50/50 + Помощь другу</h3>
+        <p>После раунда награда делится <strong>50/50</strong>, остаток переносится, в Хозяйстве [H] можно отправить напарнику <strong>+50 золота</strong> или вложиться в <strong>Кузню Титана</strong>.</p>
       </div>
       <div class="card">
-        <span class="badge b-green">Катализатор армии</span>
-        <h3>Герои создают окна</h3>
-        <p>Герои не сносят Цитадель в соло — они вырезают офицеров, прикрывают мутантов, дают хил (<span class="kbd">Q</span>), щит (<span class="kbd">R</span>) и Парный Мусоу.</p>
+        <span class="badge b-green">Катализатор боя (30%)</span>
+        <h3>Сбор общего опыта и спасение</h3>
+        <p>Подбор фиолетовых сфер XP прокачивает <strong>всю команду сразу</strong>. В бою доступны Удар Спасения <strong>[R]</strong>, свитки Камня/Скорости <strong>[1/2]</strong> и поднятие павшего союзника.</p>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 6: NEMESIS ALTERNATIVES -->
-  <section class="slide" data-title="6. Живые враги">
+  <!-- SLIDE 6: UNIQUE EVOLVING NEMESIS OFFICERS -->
+  <section class="slide" data-title="6. Именные Офицеры">
     <div class="slide-header">
-      <div class="eyebrow">Страница 6 • Безопасная альтернатива Nemesis</div>
-      <h1>Живые враги: 5 модульных механик</h1>
-      <p class="subtitle">Без иерархии NPC и их разборок между собой (юридически чисто), но с яркими кооп-историями, местью и адаптацией.</p>
+      <div class="eyebrow">Страница 6 • Уникальные Именные Офицеры (Сквозная история)</div>
+      <h1>4 эволюционирующих Офицера вместо случайных боссов</h1>
+      <p class="subtitle">Юридически чистая альтернатива Nemesis: в каждом раунде выходит именной командир врага, который меняет ранг, титул и историю по ходу матча.</p>
     </div>
 
     <div class="flow">
       <div class="flow-row">
-        <div class="node n-enemy"><strong>Офицер убил игрока / взял лагерь</strong><span>Срабатывает триггер эволюции</span></div>
+        <div class="node n-enemy"><strong>Офицер раунда в разведке</strong><span>Виден в Prep 5×5: имя, ранг, линия, перк</span></div>
         <div class="arrow">→</div>
-        <div class="node n-gold"><strong>Становится ЧЕМПИОНОМ</strong><span>+размер, титул, 1 адаптация</span></div>
+        <div class="node n-gold"><strong>Схватка в раунде</strong><span>Убийство героя повышает Офицера до Чемпиона</span></div>
         <div class="arrow">→</div>
-        <div class="node n-purple"><strong>НАГРАДА ЗА ГОЛОВУ</strong><span>+золото в котёл Титана + бафф «Месть» в коопе</span></div>
+        <div class="node n-purple"><strong>ЭВОЛЮЦИЯ МЕЖДУ РАУНДАМИ</strong><span>Новый ранг, титул/шрам и усиленный модификатор</span></div>
       </div>
     </div>
 
-    <div class="grid-3">
-      <div class="card">
-        <span class="badge b-gold">1. Офицеры-Чемпионы</span>
-        <h3>Награда за голову и Месть</h3>
-        <p>Офицер получает прозвище (<em>«Гроза [Имя]»</em>) и 1 адаптацию. Пострадавший игрок получает +25% урона по нему рядом с напарником + золото на Титана.</p>
-      </div>
-      <div class="card">
-        <span class="badge b-blue">2. Адаптация армии ИИ</span>
-        <h3>Контр-бараки</h3>
-        <p>Если вы давите одной мутацией, ИИ перестраивает барак под резист — заставляя команду меняться линиями или собирать новую мутацию.</p>
-      </div>
-      <div class="card">
-        <span class="badge b-orange">3. Анти-кооп</span>
-        <h3>Парные Офицеры</h3>
-        <p>ИИ выпускает двух связанных Офицеров (<em>Танк + Маг</em>). Убийство одного вводит второго в ярость — лучше сносить обоих Парным Мусоу.</p>
-      </div>
-    </div>
     <div class="grid-2">
       <div class="card">
-        <span class="badge b-purple">4. Межматчевый реванш</span>
-        <h3>Трофейные Знамёна</h3>
-        <p>С убитых Чемпионов падают знамёна. Перед новым матчем можно воткнуть 1–2 на базу ради жирного бонуса золота, но это вызывает Чемпиона на реванш.</p>
+        <span class="badge b-blue">Центр • Танк</span>
+        <h3>1. Барон Костяной Щит</h3>
+        <p>Ветеран передовой со стальной фалангой и отражением. Вынуждает либо заходить в спину героями, либо ставить магов/осаду против его щитов.</p>
       </div>
       <div class="card">
-        <span class="badge b-green">5. Динамический рейд</span>
-        <h3>Личный Захватчик</h3>
-        <p>Именной Генерал телепортируется отбивать только что захваченные вами лагеря и при отступлении запоминает игрока, нанёсшего ему больше всего урона.</p>
+        <span class="badge b-orange">Верх • Маг</span>
+        <h3>2. Ведьма Пепла Моргана</h3>
+        <p>Обрушивает зажигательные залпы по плотным рядам верхней линии — наказывает кучность и требует рассредоточения или рывка к ней.</p>
+      </div>
+      <div class="card">
+        <span class="badge b-gold">Низ • Боец</span>
+        <h3>3. Железный Палач Варг</h3>
+        <p>Прорывает нижний фланг и охотится на одиноких героев — без парной связки быстро поднимается в Чемпиона и сносит волну.</p>
+      </div>
+      <div class="card">
+        <span class="badge b-purple">Центр • Осада</span>
+        <h3>4. Архимаг Разлома Ксар</h3>
+        <p>Сотрясает центр дальнобойными сферами разлома со взрывом и отбрасыванием — главный приоритет для переброса [V] и сбития Мусоу.</p>
       </div>
     </div>
   </section>
@@ -846,117 +839,108 @@
   <!-- SLIDE 7: COMBAT & PROGRESSION -->
   <section class="slide" data-title="7. Боёвка и Билд">
     <div class="slide-header">
-      <div class="eyebrow">Страница 7 • Megabonk-темп</div>
-      <h1>Боёвка, управление и прокачка</h1>
-      <p class="subtitle">Сохраняем лёгкость и сочность текущего Megaslop: все базовые атаки автоматические, фокус на позиционировании и выборе билда.</p>
+      <div class="eyebrow">Страница 7 • Управление и прокачка героев</div>
+      <h1>Боёвка с уворотами и общая ветка карточек</h1>
+      <p class="subtitle">Базовые атаки героев остаются автоматическими — фокус на маневре между залпами, тайминге свитков и выборе билда от уровня к уровню.</p>
     </div>
 
     <div class="grid-2">
       <div class="card">
-        <h3>Управление героя</h3>
+        <h3>Актуальное управление (merged master)</h3>
         <ul>
-          <li><span class="kbd">WASD</span> + мышь — движение и камера</li>
-          <li><span class="kbd">Пробел</span> ×2 — двойной прыжок (перепрыгивать строй врагов к их магам)</li>
-          <li><span class="kbd">Shift</span> / <span class="kbd">ПКМ</span> — рывок с неуязвимостью и раскидыванием мелких врагов</li>
-          <li><strong>Автоатаки</strong> — всё оружие героя бьёт автоматически</li>
-          <li><span class="kbd">F</span> — построить/улучшить барак, трамплин, алтарь</li>
-          <li><span class="kbd">Q</span> / <span class="kbd">R</span> — лечение и щит союзникам</li>
-          <li><span class="kbd">C</span> / <span class="kbd">V</span> — Парный Мусоу и Рывок к напарнику</li>
+          <li><span class="kbd">WASD</span> / стрелки — движение и стрейф от стрел и ядр</li>
+          <li><span class="kbd">Пробел</span> ×2 — двойной прыжок; <span class="kbd">Shift</span> / <span class="kbd">ПКМ</span> — рывок с неуязвимостью</li>
+          <li><span class="kbd">F</span> — сетка 5×5 (в фазе подготовки перед раундом)</li>
+          <li><span class="kbd">P</span> / <span class="kbd">H</span> — Лавка Командира (свитки, барабан, кристалл) и Хозяйство (рабочие, шахты, укрепления, катапульты)</li>
+          <li><span class="kbd">1</span> / <span class="kbd">2</span> — свитки Камня и Скорости; <span class="kbd">C</span> — Парный Мусоу</li>
+          <li><span class="kbd">V</span> / <span class="kbd">R</span> — переброс к другу и Удар Спасения; <span class="kbd">Tab</span> — карта 3 линий</li>
         </ul>
       </div>
 
       <div class="card">
         <h3>Карточки уровня: «Герой vs Командир»</h3>
-        <p>При каждом повышении уровня выпадает выбор 1 из 3 карточек. Игрок сам решает свою роль в матче:</p>
+        <p>Общие сферы опыта (в стиле HotS) открывают выбор 1 из 3 карточек сразу всей команде:</p>
         <ul>
-          <li><strong style="color:#7dd3fc">Ветка Героя:</strong> новое авто-оружие, скорость атаки, урон по офицерам, быстрый набор шкалы Мусоу.</li>
-          <li><strong style="color:#86efac">Ветка Командира:</strong> +HP твоим крипам, быстрее спавн бараков, сильнее аура знаменосца, скидка на постройку.</li>
+          <li><strong style="color:#7dd3fc">Ветка Героя:</strong> новое авто-оружие, скорость атаки, урон по Офицерам, быстрее заряд Мусоу.</li>
+          <li><strong style="color:#86efac">Ветка Командира:</strong> +HP и урон армии, скидка на постройку в 5×5, сильнее аура знаменосца.</li>
         </ul>
-        <p style="margin-top:6px;">В коопе естественно появляются роли: один качает «мясорубку» для вырезания офицеров, второй разгоняет армию.</p>
+        <p style="margin-top:6px;">При игре с уворачиваемой баллистикой герой может танковать рывком летящие ядра ради своей фаланги или вырезать вражеских стрелков с фланга.</p>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 8: DYNAMIC DIRECTOR -->
-  <section class="slide" data-title="8. Режиссёр">
+  <!-- SLIDE 8: COUNTER-PLAY & ECONOMY -->
+  <section class="slide" data-title="8. Контр-плей и Хозяйство">
     <div class="slide-header">
-      <div class="eyebrow">Страница 8 • Песочница войны (до 30 минут)</div>
-      <h1>Динамический Режиссёр вместо жёсткого таймлайна</h1>
-      <p class="subtitle">Никакого сценария «на 6-й минуте делай Х» — темп матча рождается из вашей застройки 10×10 и адаптивной реакции ИИ.</p>
+      <div class="eyebrow">Страница 8 • Тактика + Экономика камня и шахт [H]</div>
+      <h1>Разведка +14% и окно «Хозяйство» [H]</h1>
+      <p class="subtitle">Слияние v2.0 с экономическим модулем: побеждаем чуть более сильную армию ИИ (+14%) за счёт контр-плея на 3 линиях, рабочих на шахтах и укреплений.</p>
     </div>
 
     <div class="grid-2">
       <div class="card">
-        <span class="badge b-green">Свобода стратегии</span>
-        <h3>Нет единственно верного пути</h3>
+        <span class="badge b-blue">Тактический контр-плей</span>
+        <h3>Как работает разведка и баланс</h3>
         <ul>
-          <li><strong>Раш числом:</strong> застроить сетку Тир-1 «Гильдиями» и задавить ИИ за 12 минут.</li>
-          <li><strong>Выход в Тир-3:</strong> уйти в оборону, скинуться золотом в 2×2 Квартал-Флагман и выпустить неубиваемую волну.</li>
-          <li><strong>Асимметрия:</strong> залить всю мощь на одну линию, пока герои сдерживают вторую.</li>
+          <li><strong>Чуть сильнее ИИ (+14%):</strong> армия врага в раунде немного мощнее — победа зависит от вашей расстановки 5×5 и фокуса Офицера героями.</li>
+          <li><strong>Открытый состав:</strong> перед боем видно, кто выйдет на Верх, Центр и Низ — ставьте щиты против стрелков, магов против танков, осаду против башен.</li>
+          <li><strong>Накопление между раундами:</strong> неизрасходованное золото не сгорает и позволяет выйти в Тир-3 (4-й раунд) или глобальные ауры.</li>
+          <li><strong>Сохранность фронта:</strong> живые юниты и постройки переходят в следующий раунд вместо полного обнуления.</li>
         </ul>
       </div>
 
       <div class="card">
-        <span class="badge b-orange">ИИ-Режиссёр</span>
-        <h3>Реакция на ваши действия</h3>
+        <span class="badge b-gold">Модуль «Хозяйство» [H]</span>
+        <h3>Шахты, рабочие, стены и катапульты</h3>
         <ul>
-          <li><strong>Контрмеры:</strong> давите одной мутацией → ИИ строит Контр-барак или шлёт Парных Офицеров.</li>
-          <li><strong>Окна возможностей:</strong> случайные события на карте (<em>Золотой караван</em>, <em>Обелиск</em>) — можно забрать героями или проигнорировать.</li>
-          <li><strong>4 фазы экономики (00:00→30:00):</strong> доход с волны, лагерей и жил растёт по фазам; Тир-2 открыт с 06:00, Тир-3 с 14:00; возврат 70% при сносе.</li>
-          <li><strong>Sudden Death (25–30 мин):</strong> если Цитадели живы, включается <strong>Тотальный Штурм</strong> (волны каждые 7 сек без регена баз).</li>
+          <li><strong>Золотые и каменные шахты:</strong> покупайте рабочих (до лимита <code>WorkerCap</code>), они добывают золото и камень, а враг шлёт рейды на их перехват.</li>
+          <li><strong>Инженерные укрепления [1/2/3]:</strong> прямо в окне <strong>[H]</strong> строятся <strong>баррикады</strong> (стопят марш), <strong>шипы</strong> (урон и замедление) и <strong>сторожевые башни</strong>.</li>
+          <li><strong>Осадные катапульты:</strong> нанимаются за золото + камень для пробития стен, башен и Цитадели врага (слабы против пехоты, сильны по зданиям).</li>
+          <li><strong>Синхронизация по сети:</strong> все покупки, постройки, шахты и катапульты работают через <code>NetEconomy</code> / NGO RPC.</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- SLIDE 9: MVP SCOPE -->
-  <section class="slide" data-title="9. MVP">
+  <!-- SLIDE 9: MVP STATUS & CHANGELOG -->
+  <section class="slide" data-title="9. Статус и Версии">
     <div class="slide-header">
-      <div class="eyebrow">Страница 9 • План первого прототипа</div>
-      <h1>MVP-скоуп поверх текущего Megaslop</h1>
-      <p class="subtitle">Минимальный набор, чтобы быстро собрать играбельный билд и проверить фан от гибрида.</p>
+      <div class="eyebrow">Страница 9 • Реализовано в ветке master (v2.0)</div>
+      <h1>Статус прототипа и история версий</h1>
+      <p class="subtitle">Вся архитектура v2.0 и экономика <code>[H]</code> смержены в <code>master</code>, проверены сборкой в Unity (0 ошибок) и автотестами <code>FrontlineAutoCheck</code>.</p>
     </div>
 
     <div class="grid-2">
       <div class="card">
-        <span class="badge b-green">Уже есть (переиспользуем)</span>
-        <h3>База Megaslop</h3>
+        <span class="badge b-green">Реализовано в Unity (master)</span>
+        <h3>Ядро Frontline v2.0</h3>
         <ul>
-          <li>Сетевая игра на 1–4 игроков (LAN + Unity Relay)</li>
-          <li>Герои, автоатаки, прыжки, рывки и физика толпы</li>
-          <li>Система опыта, золота и карточек прокачки</li>
-          <li>Базовые кооп-навыки: хил (<span class="kbd">Q</span>), щит (<span class="kbd">R</span>), пинг (<span class="kbd">G</span>), поднятие павшего</li>
+          <li><strong>Раундовый режим:</strong> 6 раундов, 3 сердца, <code>Prep ↔ Battle ↔ RoundEnd</code>, пауза поля без вайпа между раундами, деление награды 50/50</li>
+          <li><strong>Сетка 5×5 (2×1×2):</strong> 3 равноправные дороги (<code>+62 / 0 / -62</code>), удвоенные отряды ×2, без столов и лагерей</li>
+          <li><strong>TABS-физика:</strong> не-стакинг солдат по <code>Scale</code>, лобовые щиты 55% (±75°), уворачиваемые стрелы, сферы и осадные ядра</li>
+          <li><strong>4 именных Офицера:</strong> <code>Барон</code>, <code>Моргана</code>, <code>Варг</code>, <code>Ксар</code> с ростом ранга и историей</li>
         </ul>
       </div>
 
       <div class="card">
-        <span class="badge b-green">Реализовано в Unity (ветка docs/frontline-gdd)</span>
-        <h3>Ядро Frontline (Этапы M1–M5)</h3>
+        <span class="badge b-blue">Экономика & Иконочный UI (merged)</span>
+        <h3>Хозяйство [H], Лавка [P] и Тесты</h3>
         <ul>
-          <li><strong>Карта:</strong> базы на возвышенности +9 м, густой центральный лес, 4 лагеря KayKit и факелы вдоль дорог</li>
-          <li><strong>Настоящие 3D-модели KayKit (до 2400 юнитов):</strong> запечённые Knight/Mage/Barbarian/Skeletons через GPU Instancing (<code>FlushBatch</code>) и 2D Spatial Hash</li>
-          <li><strong>AoE и физика разлёта:</strong> Тир-2/3, мутанты, офицеры, чемпионы и Мусоу подбрасывают врагов в воздух с кувырком</li>
-          <li><strong>Стол Командира 10×10 и экономика:</strong> 30 домов, 4 фазы до 30:00, <code>[B/M/X]</code>, Живой Инспектор, Титан +100g, <code>SquadSnap</code></li>
-          <li><strong>Кооп и Режиссёр:</strong> Парный Мусоу, Рывок к напарнику, 5 механик живых врагов, ауры знаменосца и контр-бараков</li>
+          <li><strong>Иконочный Стол Командира:</strong> 3D-портреты юнитов, <code>ToolButton</code>, <code>[B/M/X]</code>, быстрые кнопки 3 линий, кнопка <code>В БОЙ!</code>, <code>Лавка [P]</code> и <code>Хозяйство [H]</code></li>
+          <li><strong>Добыча и укрепления:</strong> <code>FrontlineEconomy</code> + <code>NetEconomy</code> (шахты, рабочие, камень, стены, шипы, башни, катапульты)</li>
+          <li><strong>Автотесты пройдены:</strong> <code>[FrontlineTest] ALL CHECKS PASSED (v2: 5x5 grid, 2x squads, 3 lanes, Nemesis officers)</code>, <code>[MarchTest] 36 routes across 3 lanes</code></li>
         </ul>
       </div>
     </div>
     <div class="card" style="margin-top:4px;">
       <h3>История версий (Changelog)</h3>
       <ul>
-        <li><strong>v1.3</strong> (2026-12-18) — Финализация реализованного билда (M1–M5): базы на возвышенности +9 м + густой центральный лес, 4-фазная экономика до 30:00, 3-колонный Стол Командира с <code>[B/M/X]</code> и Инспектором, 2400-юнитные фаланги KayKit, физика разлёта и AoE-ударов, ауры знаменосца/офицеров/контр-бараков.</li>
-        <li><strong>v1.2</strong> (2026-12-18) — Добавлена архитектура масштабных толп без лагов (500–1500+ мобов при 60+ FPS): GPU Instancing, 2D Spatial Hash, Burst/Jobs и сетевые отряды <code>SquadSnap</code>.</li>
-        <li><strong>v1.1</strong> (2026-12-18) — Расширен DESIGN_DOC.md до Implementation-Ready GDD (каталог всех 30 домов, числа, C# архитектура и NGO-протокол поверх Megaslop, этапы M1–M5).</li>
-        <li><strong>v1.0</strong> (2026-12-18) — Полная синхронизация всех 9 слайдов с обсуждением (убраны старые заглушки, вынесены все 6 рас, тиры, 5 вариантов живых врагов и актуальный MVP).</li>
-        <li><strong>v0.9</strong> (2026-12-18) — Сетка стройки оптимизирована до 10×10 клеток — компактнее, читаемее и выше ценность каждой клетки.</li>
-        <li><strong>v0.8</strong> (2026-12-18) — Баланс 70% стройка / 30% герои; 3 механики сетки (Жилы, Слияние ★→★★★, Гильдия vs Мутация + 2×2); Динамический Режиссёр вместо жёсткого таймлайна.</li>
-        <li><strong>v0.7</strong> (2026-12-18) — Строительная сетка базы расширена до 20×20 клеток (обновлено интерактивное превью).</li>
-        <li><strong>v0.6</strong> (2026-12-18) — Длительность матча увеличена до 30 минут, обновлён таймлайн фаз (00:00 → 30:00).</li>
-        <li><strong>v0.5</strong> (2026-12-18) — Визуальное превью стройки по клеткам + доступ к стройке только из спец-точек (Стол Командира / Знамя лагеря).</li>
-        <li><strong>v0.4</strong> (2026-12-18) — Свободная стройка по сетке/клеткам (соседство = мутация) + версионирование.</li>
-        <li><strong>v0.3</strong> (2026-12-18) — Общий пул из 30 домов (15 Тир-1, 10 Тир-2, 5 Тир-3) → 6 случайных игроку.</li>
-        <li><strong>v0.2</strong> (2026-12-18) — Расовые мутации отрядов (AoW4) + 5 вариантов «живых врагов» (безопасный Nemesis).</li>
-        <li><strong>v0.1</strong> (2026-12-18) — Базовый концепт Musou × Castle Fight × Megabonk, 2 линии, автоатаки, Парный Мусоу.</li>
+        <li><strong>v2.0</strong> (2026-12-18) — Раундовый кооп-контр-плей (6 раундов, 3 сердца), сетка <strong>5×5 (2×1×2)</strong> и 3 дороги, удвоенные отряды ×2, <strong>TABS-симуляция</strong> (не-стакинг, щиты 55%, уворачиваемые стрелы/магия/ядра), 4 эволюционирующих именных Офицера, пауза поля между раундами без вайпа + слияние с модулем <strong>Хозяйство [H]</strong> (шахты, рабочие, камень, укрепления, катапульты) и иконочным UI.</li>
+        <li><strong>v1.3</strong> (2026-12-18) — Финализация билда (M1–M5): базы +9 м, густой лес, 4-фазная экономика до 30:00, 3-колонный Стол Командира, 2400 юнитов KayKit.</li>
+        <li><strong>v1.2</strong> (2026-12-18) — Архитектура масштабных толп (GPU Instancing, 2D Spatial Hash, сетевые отряды <code>SquadSnap</code>).</li>
+        <li><strong>v1.1</strong> (2026-12-18) — Расширение <code>DESIGN_DOC.md</code> до Implementation-Ready GDD (каталог 30 домов, NGO-протокол).</li>
+        <li><strong>v1.0</strong> (2026-12-18) — Полная синхронизация 9 слайдов, 6 рас, тиры и 5 вариантов живых врагов.</li>
+        <li><strong>v0.1 – v0.9</strong> (2026-12-18) — Базовый концепт, мутации AoW4, 30→6 домов, сетка 20×20→10×10 и динамический режиссёр.</li>
       </ul>
     </div>
   </section>
@@ -1004,38 +988,43 @@
   });
   goTo(0);
 
-  // --- Interactive Live Battle Preview (Slide 1) ---
+  // --- Interactive Live Battle Preview (Slide 1 — 3 Lanes + TABS Shields & Projectiles) ---
   const canvas = document.getElementById('battlePreview');
   const ctx = canvas.getContext('2d');
   let units = [];
+  let projs = [];
   let musouTimer = 0;
   let tick = 0;
 
-  const lanes = [85, 205];
+  const lanes = [58, 145, 232];
   const heroes = [
-    { x: 430, y: 85, lane: 0, phase: 0 },
-    { x: 460, y: 205, lane: 1, phase: 1.8 }
+    { x: 455, y: 58, lane: 0, phase: 0 },
+    { x: 485, y: 232, lane: 2, phase: 1.8 }
   ];
 
   function spawnWave() {
     lanes.forEach((ly, li) => {
       for (let i = 0; i < 6; i++) {
+        const row = Math.floor(i / 2);
+        const col = i % 2;
         units.push({
           side: 'ally',
-          x: 95 + (i % 3) * 14,
-          y: ly + (i < 3 ? -12 : 12) + (Math.random() * 6 - 3),
+          x: 98 + col * 14,
+          y: ly + (row - 1) * 11,
           lane: li,
-          hp: 30,
-          r: 4.5
+          hp: 36,
+          r: 4.4,
+          shield: col === 1
         });
         units.push({
           side: 'enemy',
-          x: 965 - (i % 3) * 14,
-          y: ly + (i < 3 ? -12 : 12) + (Math.random() * 6 - 3),
+          x: 962 - col * 14,
+          y: ly + (row - 1) * 11,
           lane: li,
-          hp: 30,
-          r: 4.5,
-          officer: i === 0
+          hp: 40,
+          r: 4.4,
+          shield: col === 1 && !(li === 1 && i === 0),
+          officer: li === 1 && i === 0
         });
       }
     });
@@ -1043,6 +1032,7 @@
 
   function resetPreview() {
     units = [];
+    projs = [];
     musouTimer = 0;
     spawnWave();
   }
@@ -1051,7 +1041,7 @@
     musouTimer = 70;
     units.forEach(u => {
       if (u.side === 'enemy' && Math.abs(u.x - 530) < 220) {
-        u.hp -= 40;
+        u.hp -= 45;
       }
     });
   };
@@ -1061,13 +1051,13 @@
 
   function loop() {
     tick++;
-    if (tick % 160 === 0 && units.length < 90) spawnWave();
+    if (tick % 160 === 0 && units.length < 110) spawnWave();
 
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-    // Draw lanes
+    // Draw 3 equal lanes (Top, Center straight, Bottom)
     ctx.strokeStyle = '#1f2940';
-    ctx.lineWidth = 38;
+    ctx.lineWidth = 34;
     ctx.lineCap = 'round';
     lanes.forEach(ly => {
       ctx.beginPath();
@@ -1076,83 +1066,109 @@
       ctx.stroke();
     });
 
-    // Center pass
-    ctx.strokeStyle = '#1a2338';
-    ctx.lineWidth = 24;
-    ctx.beginPath();
-    ctx.moveTo(530, 85);
-    ctx.lineTo(530, 205);
-    ctx.stroke();
-
-    // Bases
+    // Bases / Citadels
     ctx.fillStyle = 'rgba(34, 197, 94, 0.2)';
     ctx.strokeStyle = '#22c55e';
     ctx.lineWidth = 2;
-    ctx.fillRect(24, 55, 62, 180);
-    ctx.strokeRect(24, 55, 62, 180);
+    ctx.fillRect(24, 34, 62, 222);
+    ctx.strokeRect(24, 34, 62, 222);
 
     ctx.fillStyle = 'rgba(239, 68, 68, 0.2)';
     ctx.strokeStyle = '#ef4444';
-    ctx.fillRect(974, 55, 62, 180);
-    ctx.strokeRect(974, 55, 62, 180);
-
-    // Camps
-    [290, 770].forEach((cx, idx) => {
-      lanes.forEach(ly => {
-        ctx.beginPath();
-        ctx.arc(cx, ly, 16, 0, Math.PI * 2);
-        ctx.fillStyle = idx === 0 ? 'rgba(34,197,94,0.18)' : 'rgba(239,68,68,0.18)';
-        ctx.fill();
-        ctx.strokeStyle = idx === 0 ? '#22c55e' : '#ef4444';
-        ctx.lineWidth = 1.5;
-        ctx.stroke();
-      });
-    });
-
-    // Center Altar
-    ctx.beginPath();
-    ctx.arc(530, 145, 18, 0, Math.PI * 2);
-    ctx.fillStyle = 'rgba(245,158,11,0.15)';
-    ctx.fill();
-    ctx.strokeStyle = '#f59e0b';
-    ctx.stroke();
+    ctx.fillRect(974, 34, 62, 222);
+    ctx.strokeRect(974, 34, 62, 222);
 
     // Labels
     ctx.fillStyle = '#93a1be';
     ctx.font = 'bold 11px sans-serif';
     ctx.textAlign = 'center';
-    ctx.fillText('БАЗА', 55, 149);
-    ctx.fillText('ИИ', 1005, 149);
-    ctx.fillText('ЦЕНТР', 530, 149);
+    ctx.fillText('ЦИТАДЕЛЬ', 55, 149);
+    ctx.fillText('ИИ (+14%)', 1005, 149);
+    ctx.fillText('ВЕРХ (+62м)', 530, 58);
+    ctx.fillText('ЦЕНТР (0м)', 530, 145);
+    ctx.fillText('НИЗ (-62м)', 530, 232);
 
-    // Update & draw units
-    units.forEach(u => {
-      const targetX = u.side === 'ally' ? 515 : 545;
+    // Spawn directional ballistic projectiles periodically
+    if (tick % 24 === 0 && units.length > 0) {
+      const shooters = units.filter(u => !u.shield && Math.abs(u.x - 530) < 320);
+      if (shooters.length > 0) {
+        const s = shooters[tick % shooters.length];
+        projs.push({
+          side: s.side,
+          x: s.x,
+          y: s.y,
+          vx: (s.side === 'ally' ? 4.2 : -4.2),
+          vy: (Math.random() - 0.5) * 0.4,
+          life: 45,
+          heavy: !!s.officer
+        });
+      }
+    }
+
+    // Update & draw projectiles
+    projs.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.life--;
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.heavy ? 4 : 2.3, 0, Math.PI * 2);
+      ctx.fillStyle = p.heavy ? '#f97316' : (p.side === 'ally' ? '#38bdf8' : '#f59e0b');
+      ctx.fill();
+    });
+    projs = projs.filter(p => p.life > 0);
+
+    // Update & draw units with non-stacking separation & front shield arcs
+    for (let i = 0; i < units.length; i++) {
+      const u = units[i];
+      const targetX = u.side === 'ally' ? 512 : 548;
       const dx = targetX - u.x;
-      if (Math.abs(dx) > 12) {
-        u.x += Math.sign(dx) * (u.officer ? 0.55 : 0.75);
+      if (Math.abs(dx) > 14) {
+        u.x += Math.sign(dx) * (u.officer ? 0.52 : 0.72);
       } else {
-        u.x += (Math.random() - 0.5) * 1.1;
-        u.hp -= 0.12;
+        u.x += (Math.random() - 0.5) * 0.7;
+        u.hp -= u.shield ? 0.08 : 0.14;
+      }
+
+      // Simple TABS non-stacking repulsion
+      for (let j = i + 1; j < Math.min(units.length, i + 14); j++) {
+        const o = units[j];
+        if (o.lane !== u.lane) continue;
+        const sx = u.x - o.x, sy = u.y - o.y;
+        const d2 = sx * sx + sy * sy;
+        if (d2 > 0.1 && d2 < 95) {
+          const push = (10 - Math.sqrt(d2)) * 0.04;
+          u.x += sx * push * 0.12;
+          u.y += sy * push * 0.12;
+          o.x -= sx * push * 0.12;
+          o.y -= sy * push * 0.12;
+        }
       }
 
       ctx.beginPath();
-      ctx.arc(u.x, u.y, u.officer ? 8 : u.r, 0, Math.PI * 2);
+      ctx.arc(u.x, u.y, u.officer ? 8.5 : u.r, 0, Math.PI * 2);
       ctx.fillStyle = u.officer ? '#f59e0b' : (u.side === 'ally' ? '#22c55e' : '#ef4444');
       ctx.fill();
+      if (u.shield) {
+        ctx.beginPath();
+        const a0 = u.side === 'ally' ? -0.9 : Math.PI - 0.9;
+        ctx.arc(u.x, u.y, u.r + 3, a0, a0 + 1.8);
+        ctx.strokeStyle = '#60a5fa';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+      }
       if (u.officer) {
         ctx.strokeStyle = '#fff';
         ctx.lineWidth = 1.5;
         ctx.stroke();
       }
-    });
+    }
     units = units.filter(u => u.hp > 0);
 
     // Heroes
     heroes.forEach((h, i) => {
       h.phase += 0.04;
       h.x = 490 + Math.sin(h.phase) * 45;
-      h.y = lanes[i] + Math.cos(h.phase * 1.4) * 10;
+      h.y = lanes[h.lane] + Math.cos(h.phase * 1.4) * 9;
 
       // Auto-attack ring
       ctx.beginPath();
@@ -1195,7 +1211,7 @@
   }
   loop();
 
-  // --- Interactive 10x10 Build Grid Preview (Slide 4) ---
+  // --- Interactive 5x5 Build Grid Preview (Slide 4 — 2x1x2) ---
   const buildGridEl = document.getElementById('buildGrid');
   const handBarEl = document.getElementById('handBar');
   const hand = [
@@ -1206,22 +1222,18 @@
     { name: 'Маги', short: 'М2', tier: 'Т2' },
     { name: 'Голем', short: 'Г3', tier: 'Т3' }
   ];
-  let selectedHouse = 3;
-  const GRID_SIZE = 10;
+  let selectedHouse = 0;
+  const GRID_SIZE = 5;
   const gridData = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(null));
 
-  // Pre-seed a few example veins, houses & mutations
-  gridData[1][1] = { owner:'vein', name:'Жила Огня', short:'★', tier:'Жила' };
-  gridData[5][5] = { owner:'vein', name:'Кристальная жила', short:'★', tier:'Жила' };
-  gridData[8][1] = { owner:'vein', name:'Проклятая жила', short:'★', tier:'Жила' };
-  gridData[1][2] = { owner:'p1', name:'Рыцари', short:'Р2', tier:'Т2' };
+  // Pre-seed 2 veins + P1/P2 example houses forming Mutation & 2x2 Quarter
+  gridData[0][1] = { owner:'vein', name:'Жила Огня', short:'★', tier:'Жила' };
+  gridData[3][3] = { owner:'vein', name:'Кристальная жила', short:'★', tier:'Жила' };
+  gridData[1][2] = { owner:'p1', name:'Щиты', short:'Щ1', tier:'Т1' };
   gridData[1][3] = { owner:'p2', name:'Споровики', short:'С1', tier:'Т1' };
-  gridData[2][3] = { owner:'p2', name:'Споровики', short:'С1', tier:'Т1' };
-  gridData[4][4] = { owner:'p1', name:'Лучники', short:'Л1', tier:'Т1' };
-  gridData[8][2] = { owner:'p2', name:'Демоны', short:'Д2', tier:'Т2' };
-  gridData[8][3] = { owner:'p1', name:'Щиты', short:'Щ1', tier:'Т1' };
-  gridData[9][3] = { owner:'p1', name:'Голем', short:'Г3', tier:'Т3' };
-  gridData[9][4] = { owner:'p2', name:'Нежить', short:'Н1', tier:'Т1' };
+  gridData[2][2] = { owner:'p1', name:'Лучники', short:'Л1', tier:'Т1' };
+  gridData[2][3] = { owner:'p2', name:'Демоны', short:'Д2', tier:'Т2' };
+  gridData[4][2] = { owner:'p1', name:'Голем', short:'Г3', tier:'Т3' };
 
   function hasOtherNeighbor(r, c, owner) {
     if (owner === 'vein') return false;
