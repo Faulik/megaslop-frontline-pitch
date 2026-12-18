@@ -397,45 +397,54 @@
       font-size: 12px;
       color: var(--muted);
     }
+    .build-grid-wrap {
+      display: flex;
+      gap: 12px;
+      align-items: stretch;
+      overflow-x: auto;
+    }
+    .lane-sidebar {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 6px 0;
+      min-width: 78px;
+    }
     .build-grid {
       display: grid;
-      grid-template-columns: 110px repeat(5, minmax(0, 1fr));
-      gap: 8px;
-      align-items: center;
-    }
-    @media (max-width: 780px) {
-      .build-grid { grid-template-columns: 70px repeat(5, minmax(0, 1fr)); gap: 5px; }
+      grid-template-columns: repeat(20, minmax(22px, 1fr));
+      gap: 3px;
+      flex: 1;
+      min-width: 500px;
     }
     .lane-tag {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       color: var(--muted);
       text-transform: uppercase;
       letter-spacing: 0.04em;
     }
     .cell {
-      height: 62px;
-      border-radius: 9px;
-      border: 1px dashed #2e3b59;
-      background: rgba(20, 25, 38, 0.7);
+      aspect-ratio: 1 / 1;
+      min-height: 22px;
+      border-radius: 4px;
+      border: 1px solid #1f2940;
+      background: rgba(20, 25, 38, 0.75);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      font-size: 11px;
+      font-size: 9px;
+      font-weight: 700;
       color: var(--muted);
       cursor: pointer;
-      transition: 0.15s;
-      padding: 4px;
-      position: relative;
+      transition: 0.12s;
+      user-select: none;
     }
-    .cell:hover { border-color: var(--accent-2); background: rgba(56, 189, 248, 0.08); }
-    .cell.p1 { border: 1.5px solid var(--accent-2); background: rgba(56, 189, 248, 0.14); color: var(--text); }
-    .cell.p2 { border: 1.5px solid var(--accent); background: rgba(255, 107, 53, 0.14); color: var(--text); }
-    .cell.mutated { box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.65), 0 0 14px rgba(168, 85, 247, 0.35); }
-    .cell strong { font-size: 11.5px; line-height: 1.2; }
-    .cell small { font-size: 10px; opacity: 0.8; }
+    .cell:hover { border-color: var(--accent-2); background: rgba(56, 189, 248, 0.16); transform: scale(1.08); z-index: 2; }
+    .cell.p1 { border-color: var(--accent-2); background: rgba(56, 189, 248, 0.3); color: #fff; }
+    .cell.p2 { border-color: var(--accent); background: rgba(255, 107, 53, 0.3); color: #fff; }
+    .cell.mutated { box-shadow: 0 0 0 1.5px #a855f7, 0 0 8px rgba(168, 85, 247, 0.65); background: rgba(168, 85, 247, 0.42); }
     .hand-bar {
       display: flex;
       gap: 8px;
@@ -517,7 +526,7 @@
   <div class="brand">
     <span class="brand-dot"></span>
     MEGASLOP: FRONTLINE
-    <span class="badge b-blue" style="font-size:10px; padding:2px 7px;">v0.6</span>
+    <span class="badge b-blue" style="font-size:10px; padding:2px 7px;">v0.7</span>
   </div>
   <div class="nav-pills" id="navPills"></div>
   <div class="page-counter" id="pageCounter">1 / 8</div>
@@ -665,16 +674,23 @@
   <section class="slide" data-title="4. Дома и Мутации">
     <div class="slide-header">
       <div class="eyebrow">Страница 4 • Castle Fight × Age of Wonders 4</div>
-      <h1>30 домов, стройка по сетке (клетки) и Мутации рас</h1>
-      <p class="subtitle">Общий пул: <strong>30 домов</strong> (15 Тир-1, 10 Тир-2, 5 Тир-3) → каждому игроку выпадают <strong>6 случайных</strong>. Доступ к стройке — <strong>только из спец-точек</strong> (<span class="kbd">F</span> у Стола Командира на базе или у Знамени захваченного лагеря).</p>
+      <h1>30 домов, сетка 20×20 и Мутации рас</h1>
+      <p class="subtitle">Общий пул: <strong>30 домов</strong> (15 Тир-1, 10 Тир-2, 5 Тир-3) → каждому игроку выпадают <strong>6 случайных</strong>. Стройка на <strong>сетке 20×20 клеток</strong> — доступ <strong>только из спец-точек</strong> (<span class="kbd">F</span> у Стола Командира на базе или у Знамени лагеря).</p>
     </div>
 
     <div class="build-ui">
       <div class="build-topbar">
-        <span><strong>Визуальное превью стройки (вид сверху по <span class="kbd">F</span> у спец-точки):</strong> кликни по пустой клетке, чтобы поставить выбранный дом. Соседство с домом напарника (оранжевым) даёт <strong style="color:#d8b4fe">фиолетовую мутацию</strong>!</span>
-        <span class="badge b-purple">Соседние клетки = Мутация AoW4</span>
+        <span><strong>Интерактивная сетка 20×20 (вид сверху по <span class="kbd">F</span>):</strong> кликни по любой клетке, чтобы поставить выбранный дом (синий — твой, оранжевый — напарник, <strong style="color:#d8b4fe">фиолетовый — мутация при соседстве</strong>).</span>
+        <span class="badge b-purple">Сетка 20×20 • Соседство = Мутация</span>
       </div>
-      <div class="build-grid" id="buildGrid"></div>
+      <div class="build-grid-wrap">
+        <div class="lane-sidebar">
+          <div class="lane-tag">↑ Верхняя<br>(ряды 1–7)</div>
+          <div class="lane-tag">↔ Центр<br>(ряды 8–13)</div>
+          <div class="lane-tag">↓ Нижняя<br>(ряды 14–20)</div>
+        </div>
+        <div class="build-grid" id="buildGrid"></div>
+      </div>
       <div class="hand-bar" id="handBar"></div>
     </div>
 
@@ -934,6 +950,7 @@
     <div class="card" style="margin-top:4px;">
       <h3>История версий (Changelog)</h3>
       <ul>
+        <li><strong>v0.7</strong> (2026-12-18) — Строительная сетка базы расширена до 20×20 клеток (обновлено интерактивное превью).</li>
         <li><strong>v0.6</strong> (2026-12-18) — Длительность матча увеличена до 30 минут, обновлён таймлайн фаз (00:00 → 30:00).</li>
         <li><strong>v0.5</strong> (2026-12-18) — Визуальное превью стройки по клеткам + доступ к стройке только из спец-точек (Стол Командира / Знамя лагеря).</li>
         <li><strong>v0.4</strong> (2026-12-18) — Свободная стройка по сетке/клеткам (соседство = мутация) + версионирование.</li>
@@ -1178,24 +1195,30 @@
   }
   loop();
 
-  // --- Interactive Build Grid Preview (Slide 4) ---
+  // --- Interactive 20x20 Build Grid Preview (Slide 4) ---
   const buildGridEl = document.getElementById('buildGrid');
   const handBarEl = document.getElementById('handBar');
   const hand = [
-    { name: 'Щиты', tier: 'Т1' },
-    { name: 'Лучники', tier: 'Т1' },
-    { name: 'Бегуны', tier: 'Т1' },
-    { name: 'Рыцари', tier: 'Т2' },
-    { name: 'Маги', tier: 'Т2' },
-    { name: 'Голем', tier: 'Т3' }
+    { name: 'Щиты', short: 'Щ1', tier: 'Т1' },
+    { name: 'Лучники', short: 'Л1', tier: 'Т1' },
+    { name: 'Бегуны', short: 'Б1', tier: 'Т1' },
+    { name: 'Рыцари', short: 'Р2', tier: 'Т2' },
+    { name: 'Маги', short: 'М2', tier: 'Т2' },
+    { name: 'Голем', short: 'Г3', tier: 'Т3' }
   ];
   let selectedHouse = 3;
-  const gridData = [
-    [ { owner:'p1', name:'Рыцари', tier:'Т2' }, { owner:'p2', name:'Споровики', tier:'Т1' }, null, null, null ],
-    [ null, null, { owner:'p1', name:'Лучники', tier:'Т1' }, null, null ],
-    [ { owner:'p2', name:'Демоны', tier:'Т2' }, { owner:'p1', name:'Щиты', tier:'Т1' }, null, null, null ]
-  ];
-  const rowLabels = ['↑ Верхняя', '↔ Выбор', '↓ Нижняя'];
+  const GRID_SIZE = 20;
+  const gridData = Array.from({ length: GRID_SIZE }, () => Array(GRID_SIZE).fill(null));
+
+  // Pre-seed a few example houses & mutations
+  gridData[2][3] = { owner:'p1', name:'Рыцари', short:'Р2', tier:'Т2' };
+  gridData[2][4] = { owner:'p2', name:'Споровики', short:'С1', tier:'Т1' };
+  gridData[3][4] = { owner:'p2', name:'Споровики', short:'С1', tier:'Т1' };
+  gridData[9][6] = { owner:'p1', name:'Лучники', short:'Л1', tier:'Т1' };
+  gridData[16][3] = { owner:'p2', name:'Демоны', short:'Д2', tier:'Т2' };
+  gridData[16][4] = { owner:'p1', name:'Щиты', short:'Щ1', tier:'Т1' };
+  gridData[17][4] = { owner:'p1', name:'Голем', short:'Г3', tier:'Т3' };
+  gridData[17][5] = { owner:'p2', name:'Нежить', short:'Н1', tier:'Т1' };
 
   function hasOtherNeighbor(r, c, owner) {
     const dirs = [[0,1],[0,-1],[1,0],[-1,0]];
@@ -1207,32 +1230,29 @@
 
   function renderBuildUI() {
     buildGridEl.innerHTML = '';
-    gridData.forEach((row, r) => {
-      const lbl = document.createElement('div');
-      lbl.className = 'lane-tag';
-      lbl.textContent = rowLabels[r];
-      buildGridEl.appendChild(lbl);
-
-      row.forEach((cell, c) => {
+    for (let r = 0; r < GRID_SIZE; r++) {
+      for (let c = 0; c < GRID_SIZE; c++) {
+        const cell = gridData[r][c];
         const el = document.createElement('div');
         el.className = 'cell';
         if (cell) {
           const mut = hasOtherNeighbor(r, c, cell.owner);
           el.classList.add(cell.owner);
           if (mut) el.classList.add('mutated');
-          el.innerHTML = `<strong>${cell.name} (${cell.tier})</strong><small>${cell.owner === 'p1' ? 'Твой дом' : 'Напарник'}${mut ? ' • Мутация!' : ''}</small>`;
+          el.textContent = cell.short;
+          el.title = `${cell.name} (${cell.tier}) — ${cell.owner === 'p1' ? 'Твой дом (клик — убрать)' : 'Дом напарника'}${mut ? ' • МУТАЦИЯ!' : ''}`;
           el.onclick = () => { if (cell.owner === 'p1') { gridData[r][c] = null; renderBuildUI(); } };
         } else {
-          el.innerHTML = '<span>+ клетка</span>';
+          el.title = `Клетка [${r + 1}, ${c + 1}] — клик, чтобы поставить ${hand[selectedHouse].name}`;
           el.onclick = () => {
             const h = hand[selectedHouse];
-            gridData[r][c] = { owner: 'p1', name: h.name, tier: h.tier };
+            gridData[r][c] = { owner: 'p1', name: h.name, short: h.short, tier: h.tier };
             renderBuildUI();
           };
         }
         buildGridEl.appendChild(el);
-      });
-    });
+      }
+    }
 
     handBarEl.innerHTML = '';
     hand.forEach((h, i) => {
