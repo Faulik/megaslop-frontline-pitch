@@ -1,0 +1,1824 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MEGASLOP: FRONTLINE — Симулятор 30-минутной войны (v2.1 Lab)</title>
+  <style>
+    :root {
+      --bg: #0c0f16;
+      --bg-card: #141926;
+      --bg-card-2: #1b2234;
+      --bg-input: #0e1320;
+      --border: #27314a;
+      --text: #e8edf7;
+      --muted: #93a1be;
+      --accent: #ff6b35;
+      --accent-2: #38bdf8;
+      --ally: #22c55e;
+      --enemy: #ef4444;
+      --gold: #f59e0b;
+      --purple: #a855f7;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at 18% 0%, #192238 0%, var(--bg) 52%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+      padding-bottom: 48px;
+    }
+
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 24px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(12, 15, 22, 0.9);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 30;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      font-size: 14px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent-2);
+      box-shadow: 0 0 12px var(--accent-2);
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      letter-spacing: 0.03em;
+      white-space: nowrap;
+    }
+    .b-blue { background: rgba(56,189,248,0.16); color: #7dd3fc; border: 1px solid rgba(56,189,248,0.35); }
+    .b-green { background: rgba(34,197,94,0.16); color: #86efac; border: 1px solid rgba(34,197,94,0.35); }
+    .b-orange { background: rgba(255,107,53,0.16); color: #ffb193; border: 1px solid rgba(255,107,53,0.35); }
+    .b-gold { background: rgba(245,158,11,0.16); color: #fcd34d; border: 1px solid rgba(245,158,11,0.35); }
+    .b-purple { background: rgba(168,85,247,0.16); color: #d8b4fe; border: 1px solid rgba(168,85,247,0.35); }
+    .b-red { background: rgba(239,68,68,0.16); color: #fca5a5; border: 1px solid rgba(239,68,68,0.35); }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .card {
+      background: linear-gradient(180deg, rgba(27,34,52,0.86) 0%, rgba(20,25,38,0.92) 100%);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .card-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .card-title h2 {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Buttons */
+    .btn {
+      background: var(--bg-card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 9px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.14s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--accent-2); background: #222c44; }
+    .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .btn.primary:hover { filter: brightness(1.08); }
+    .btn.active { background: rgba(56,189,248,0.2); border-color: var(--accent-2); color: #fff; }
+    .btn.warn { background: rgba(245,158,11,0.16); border-color: rgba(245,158,11,0.45); color: #fcd34d; }
+
+    /* Presets bar */
+    .preset-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .preset-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(120px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .kpi {
+      background: rgba(10,13,21,0.65);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 9px 12px;
+    }
+    .kpi-label {
+      font-size: 10.5px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .kpi-val {
+      font-size: 17px;
+      font-weight: 800;
+      margin-top: 2px;
+    }
+
+    /* Battlefield preview */
+    .canvas-box {
+      background: #090c13;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .playback-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: rgba(10,13,21,0.7);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    .time-readout {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 15px;
+      font-weight: 800;
+      color: #7dd3fc;
+      min-width: 96px;
+    }
+
+    input[type="range"].scrubber {
+      flex: 1;
+      min-width: 220px;
+      accent-color: var(--accent-2);
+      height: 6px;
+      cursor: pointer;
+    }
+
+    .event-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .chip {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-2);
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.12s;
+    }
+    .chip:hover { border-color: var(--accent-2); transform: translateY(-1px); }
+    .chip.pause { border-color: rgba(245,158,11,0.5); color: #fcd34d; background: rgba(245,158,11,0.12); }
+    .chip.breach { border-color: rgba(239,68,68,0.55); color: #fca5a5; background: rgba(239,68,68,0.14); }
+    .chip.event { border-color: rgba(168,85,247,0.5); color: #d8b4fe; background: rgba(168,85,247,0.12); }
+    .chip.end-win { border-color: rgba(34,197,94,0.55); color: #86efac; background: rgba(34,197,94,0.15); }
+    .chip.end-loss { border-color: rgba(239,68,68,0.75); color: #fecaca; background: rgba(239,68,68,0.22); }
+    .chip.current { box-shadow: 0 0 0 2px var(--accent-2); }
+
+    /* Charts Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    /* Moment Inspector */
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1.1fr 1.3fr;
+      gap: 12px;
+    }
+    .sub-panel {
+      background: rgba(10,13,21,0.65);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .sub-panel h3 {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      padding: 3px 0;
+      border-bottom: 1px dashed rgba(39,49,74,0.7);
+    }
+    .stat-row:last-child { border-bottom: none; }
+    .stat-row span { color: var(--muted); }
+    .stat-row strong { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
+    .diag-text {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .event-list {
+      max-height: 190px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .ev-item {
+      display: flex;
+      gap: 8px;
+      font-size: 12px;
+      padding: 5px 8px;
+      border-radius: 7px;
+      background: rgba(20,25,38,0.8);
+      border: 1px solid rgba(39,49,74,0.8);
+      cursor: pointer;
+    }
+    .ev-item:hover { border-color: var(--accent-2); }
+    .ev-item .t {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--accent-2);
+      font-weight: 700;
+      min-width: 44px;
+    }
+
+    /* Controls & Editable Tables */
+    .params-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .param {
+      background: rgba(10,13,21,0.65);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .param label {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      gap: 6px;
+    }
+    .param label b { color: #7dd3fc; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .param input[type="range"] { width: 100%; accent-color: var(--accent); cursor: pointer; }
+    .param input[type="number"] {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: var(--text);
+      padding: 4px 7px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--bg-input);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+    th, td {
+      padding: 7px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      background: var(--bg-card-2);
+      color: var(--text);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    td input {
+      width: 100%;
+      background: rgba(20,25,38,0.8);
+      border: 1px solid transparent;
+      border-radius: 5px;
+      color: var(--text);
+      padding: 4px 6px;
+      font-size: 12px;
+      font-family: inherit;
+    }
+    td input:hover { border-color: var(--border); }
+    td input:focus { outline: none; border-color: var(--accent-2); background: #141c2e; }
+    td input[type="number"] {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      width: 72px;
+      text-align: right;
+    }
+
+    .legend-inline {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+    .legend-inline span { display: inline-flex; align-items: center; gap: 5px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #14261f;
+      border: 1px solid var(--ally);
+      color: #86efac;
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: 0.2s;
+      z-index: 50;
+    }
+    .toast.show { opacity: 1; }
+
+    .ref-card h3 { font-size: 14px; margin: 6px 0 4px; }
+    .ref-card p, .ref-card li { font-size: 12.5px; color: var(--muted); }
+    .ref-card ul { padding-left: 16px; margin-top: 4px; }
+
+    @media (max-width: 1040px) {
+      .kpi-strip { grid-template-columns: repeat(2, 1fr); }
+      .grid-2, .inspector-grid { grid-template-columns: 1fr; }
+      .params-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <span class="brand-dot"></span>
+    <span>MEGASLOP: FRONTLINE</span>
+    <span class="badge b-blue">v2.1 Lab — Симулятор 30-минутной войны</span>
+  </div>
+  <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+    <a class="btn" href="index.html">← К презентации v2.0</a>
+    <span class="badge b-gold">Только модель • Код Unity не затронут</span>
+  </div>
+</header>
+
+<div class="container">
+
+  <!-- TOP: Presets & Verdict -->
+  <section class="card">
+    <div class="preset-bar">
+      <div>
+        <h1 style="font-size:20px; letter-spacing:-0.01em;">Когнитивная симуляция: Борьба в миду + Двойная эскалация</h1>
+        <p class="subtitle">
+          Одна большая битва до <strong>30 минут</strong> с тактическими паузами каждые <strong>6 минут</strong>, постоянным давлением времени (<em>Risk of Rain</em>), пробуждением ИИ при прорыве рубежей (<em>AI War / Castle Fight</em>) и мини-событиями (<em>X Hero Siege</em>).
+        </p>
+      </div>
+      <div id="verdictBadge" class="badge b-green" style="font-size:13px; padding:6px 12px;">—</div>
+    </div>
+
+    <div class="preset-group" style="margin-top:12px;" id="presetButtons">
+      <button class="btn active" data-preset="optimal">⚖️ Оптимальный темп</button>
+      <button class="btn" data-preset="rush">🚀 Слишком быстрый раш</button>
+      <button class="btn" data-preset="turtle">🐢 Пассивная оборона (Тертл)</button>
+      <button class="btn" data-preset="current">💥 Как сейчас (Без эскалации)</button>
+    </div>
+
+    <div class="kpi-strip">
+      <div class="kpi">
+        <div class="kpi-label">Исход / Время</div>
+        <div class="kpi-val" id="kpiOutcome">—</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Борьба в миду (35–65%)</div>
+        <div class="kpi-val" id="kpiMidPct">—</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Пробитые рубежи ИИ</div>
+        <div class="kpi-val" id="kpiBreaches">—</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Пик угрозы ИИ</div>
+        <div class="kpi-val" id="kpiPeakThreat">—</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">Rescue Strike / Срывов</div>
+        <div class="kpi-val" id="kpiRescues">—</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE BATTLEFIELD & TIMELINE SCRUBBER -->
+  <section class="card">
+    <div class="card-title">
+      <h2>Интерактивный таймлайн битвы на 3 линиях (00:00 → 30:00)</h2>
+      <div class="legend-inline">
+        <span><i class="dot" style="background:#22c55e"></i>Ваши войска</span>
+        <span><i class="dot" style="background:#ef4444"></i>Войска ИИ</span>
+        <span><i class="dot" style="background:#60a5fa"></i>Передние щиты</span>
+        <span><i class="dot" style="background:#f59e0b"></i>Рубеж / Пауза</span>
+        <span><i class="dot" style="background:#a855f7"></i>Пробуждение ИИ / Офицер</span>
+      </div>
+    </div>
+
+    <div class="canvas-box">
+      <canvas id="battleCanvas" width="1260" height="310"></canvas>
+    </div>
+
+    <div class="playback-bar">
+      <button class="btn primary" id="playBtn">▶ Играть</button>
+      <button class="btn" id="speedBtn" data-speed="5">Скорость: 5×</button>
+      <span class="time-readout" id="timeReadout">00:00 / 30:00</span>
+      <input type="range" class="scrubber" id="timeScrubber" min="0" max="1800" step="10" value="0" />
+      <span class="badge b-blue" id="epochReadout">Эпоха 1</span>
+    </div>
+
+    <div class="event-chips" id="eventChips"></div>
+  </section>
+
+  <!-- SYNCED GRAPHS -->
+  <section class="grid-2">
+    <div class="card">
+      <div class="card-title">
+        <h2>График 1 — Движение линии фронта (клик = перемотка)</h2>
+        <div class="legend-inline">
+          <span><i class="dot" style="background:#e8edf7"></i>Средняя</span>
+          <span><i class="dot" style="background:#22c55e"></i>Верх</span>
+          <span><i class="dot" style="background:#38bdf8"></i>Центр</span>
+          <span><i class="dot" style="background:#f59e0b"></i>Низ</span>
+        </div>
+      </div>
+      <div class="canvas-box">
+        <canvas id="frontChart" width="620" height="255"></canvas>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">
+        <h2>График 2 — Гонка сил: Команда vs Угроза ИИ</h2>
+        <div class="legend-inline">
+          <span><i class="dot" style="background:#22c55e"></i>Сила команды</span>
+          <span><i class="dot" style="background:#ef4444"></i>Угроза ИИ (на фронте)</span>
+          <span><i class="dot" style="background:#a855f7"></i>База ИИ (время+прорывы)</span>
+        </div>
+      </div>
+      <div class="canvas-box">
+        <canvas id="powerChart" width="620" height="255"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- MOMENT INSPECTOR -->
+  <section class="card">
+    <div class="card-title">
+      <h2>Разбор момента <span id="inspTime" style="color:#7dd3fc;">00:00</span></h2>
+      <span class="badge b-purple" id="inspPhaseBadge">Начало боя</span>
+    </div>
+
+    <div class="inspector-grid">
+      <div class="sub-panel">
+        <h3 style="color:#86efac;">▲ Что получаем (Команда)</h3>
+        <div id="inspGains"></div>
+      </div>
+
+      <div class="sub-panel">
+        <h3 style="color:#fca5a5;">▼ Что теряем / Давление ИИ</h3>
+        <div id="inspLosses"></div>
+      </div>
+
+      <div class="sub-panel">
+        <h3 style="color:#fcd34d;">⚡ Диагностика и события</h3>
+        <div class="diag-text" id="inspDiag">—</div>
+        <div class="event-list" id="eventList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDITABLE BALANCE TABLE & DOCUMENT -->
+  <section class="card">
+    <div class="card-title">
+      <div>
+        <h2>Редактируемая таблица-документ баланса (меняй любые числа — графики пересчитаются мгновенно)</h2>
+        <p class="subtitle">Можно экспортировать в JSON для команды или скопировать готовые Markdown-таблицы прямо в <code>DESIGN_DOC.md</code>.</p>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn warn" id="copyMdBtn">📋 Копировать Markdown</button>
+        <button class="btn" id="exportJsonBtn">⬇ Экспорт JSON</button>
+        <button class="btn" id="importJsonBtn">⬆ Импорт JSON</button>
+        <input type="file" id="importJsonFile" accept=".json" style="display:none" />
+        <button class="btn" id="resetBtn">↺ Сбросить к текущему пресету</button>
+      </div>
+    </div>
+
+    <div class="params-grid" id="globalParams"></div>
+
+    <h3 style="font-size:13px; margin:14px 0 8px; color:#fcd34d;">Таблица 1 — Эпохи матча и Тактические паузы (каждые N минут)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Интервал (мин)</th>
+            <th>Название эпохи</th>
+            <th>База ИИ (×)</th>
+            <th>Золото/мин</th>
+            <th>Макс. Тир</th>
+            <th>Бонус паузы (+%)</th>
+            <th>Мини-событие (X Hero Siege)</th>
+            <th>Заметка / Тактика</th>
+          </tr>
+        </thead>
+        <tbody id="epochsTbody"></tbody>
+      </table>
+    </div>
+
+    <h3 style="font-size:13px; margin:16px 0 8px; color:#fca5a5;">Таблица 2 — Рубежи Прорыва ИИ (Breach Awakening + Rescue Strike)</h3>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Рубеж</th>
+            <th>Позиция (%)</th>
+            <th>HP стены</th>
+            <th>Награда (g)</th>
+            <th>Пост. усиление ИИ (+%)</th>
+            <th>Сброс волны (%)</th>
+            <th>Триггер / Ответ ИИ (Офицер, контр-волна)</th>
+          </tr>
+        </thead>
+        <tbody id="wallsTbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- RESEARCH COMPARISON -->
+  <section class="card">
+    <div class="card-title">
+      <h2>Как эту проблему решают другие игры (исследование + маппинг на нашу модель)</h2>
+      <span class="badge b-blue">4 проверенных паттерна</span>
+    </div>
+
+    <div class="grid-2">
+      <div class="sub-panel ref-card">
+        <span class="badge b-blue">Castle Fight (Warcraft 3)</span>
+        <h3>Анти-сноуболл без убийства экономики</h3>
+        <ul>
+          <li><strong>Rescue Strike (удар спасения):</strong> жёсткий стоп накопленной волны-снежного кома, дающий время перестроиться. → В нашей таблице: <em>«Сброс волны (%)» при прорыве рубежа</em>.</li>
+          <li><strong>Defender's Advantage:</strong> свежие подкрепления у своей базы доходят мгновенно, атакующему бежать через всю карту. → <em>Бонус защиты базы (%) и штраф растянутой логистики (%)</em>.</li>
+          <li><strong>Прогрессивный налог:</strong> ограничивает бесконечный разгон пассивного дохода. → <em>Налог на сверхдоход (%)</em>.</li>
+          <li><strong>Треугольник броня/атака:</strong> один билд не доминирует весь матч, вынуждая менять состав.</li>
+        </ul>
+      </div>
+
+      <div class="sub-panel ref-card">
+        <span class="badge b-purple">X Hero Siege (Warcraft 3)</span>
+        <h3>Контроль темпа, фазы и прорыв линий</h3>
+        <ul>
+          <li><strong>Опасность раннего пробития:</strong> в X Hero Siege нельзя бездумно открывать/сносить спавнеры до готовности урона — навалится больше, чем команда переварит. → <em>Ранний снос Рубежа I до паузы Т2 вызывает пробуждение ИИ!</em></li>
+          <li><strong>Периодические события и боссы (Muradin / Ice Crown / Final Wave):</strong> ритмично ломают рутину фарма в миду и проверяют билд. → <em>Мини-события в Таблице 1 на каждой эпохе</em>.</li>
+          <li><strong>Снос казармы как награда:</strong> грамотно подгаданный снос даёт буст экономики и сдвиг этапа. → <em>Золото за прорыв рубежа + ослабление тылов в конце</em>.</li>
+        </ul>
+      </div>
+
+      <div class="sub-panel ref-card">
+        <span class="badge b-orange">AI War: Fleet Command</span>
+        <h3>Прогресс = Угроза (AI Progress)</h3>
+        <ul>
+          <li><strong>Постоянная эскалация за успехи:</strong> каждое захваченное/уничтоженное укрепление навсегда повышает уровень угрозы и ответную реакцию ИИ. → <em>«Пост. усиление ИИ (+%)» при прорыве каждого рубежа</em>.</li>
+          <li><strong>AI Wrath (волны мести):</strong> после пробоя порога ИИ на 60–90 сек выпускает целевой карательный импульс. → <em>Красные вспышки «Пробуждение ИИ» на графике</em>.</li>
+        </ul>
+      </div>
+
+      <div class="sub-panel ref-card">
+        <span class="badge b-green">Risk of Rain</span>
+        <h3>Неумолимые часы (Time Escalation)</h3>
+        <ul>
+          <li><strong>Таймер против пассивного фарма:</strong> если просто сидеть в миду и копить, сложность растёт сама по себе и постепенно выдавливает команду. → <em>«Эскалация от времени (%/мин)»</em>.</li>
+          <li><strong>Идеальная дилемма:</strong> <em>«Пробью стену слишком рано — ИИ проснётся сильнее меня. Буду тянуть слишком долго — задавит время.»</em> Между этими двумя стенами рождается живая 25–30-минутная борьба!</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  'use strict';
+
+  // ---------------- DEFAULT DATA & PRESETS ----------------
+  const DEFAULT_EPOCHS = [
+    { start: 0,  end: 6,  name: 'Разведка и Клинч',     aiBaseMult: 1.00, goldPerMin: 120, maxTier: 'Т1', pauseBonusPct: 13, eventName: 'Караван золота (04:30)',  eventSec: 270,  notes: 'Борьба в миду, ранняя сетка 5×5 и шахты' },
+    { start: 6,  end: 12, name: 'Пауза I → Тир-2',      aiBaseMult: 1.12, goldPerMin: 180, maxTier: 'Т2', pauseBonusPct: 15, eventName: 'Дуэль с Офицером (09:30)', eventSec: 570,  notes: 'Первые контр-мутации и заход на Рубеж I' },
+    { start: 12, end: 18, name: 'Пауза II → Осада',     aiBaseMult: 1.24, goldPerMin: 250, maxTier: 'Т2', pauseBonusPct: 17, eventName: 'Событие Мурадина (15:00)', eventSec: 900,  notes: 'Катапульты, стены, давление на Рубеж II' },
+    { start: 18, end: 24, name: 'Пауза III → Тир-3',    aiBaseMult: 1.36, goldPerMin: 330, maxTier: 'Т3', pauseBonusPct: 19, eventName: 'Прорыв Разлома (21:00)',   eventSec: 1260, notes: 'Выход Тир-3, тяжелые ядра, штурм Рубежа III' },
+    { start: 24, end: 30, name: 'Пауза IV → Финал',     aiBaseMult: 1.48, goldPerMin: 420, maxTier: 'Т3', pauseBonusPct: 0,  eventName: 'Последний Вал (26:00)',    eventSec: 1560, notes: 'Тотальный штурм Цитадели до 30:00' }
+  ];
+
+  const DEFAULT_WALLS = [
+    { name: 'Рубеж I (Форпост)',    pos: 64,  hp: 3200, goldReward: 260, escPct: 16, wipePct: 35, trigger: 'Rescue Strike I + Рейд на шахты + Офицер Т2' },
+    { name: 'Рубеж II (Внеш. стена)',pos: 78,  hp: 4600, goldReward: 380, escPct: 20, wipePct: 42, trigger: 'Rescue Strike II + Контр-барак против меты' },
+    { name: 'Рубеж III (Бастион)',   pos: 90,  hp: 6200, goldReward: 500, escPct: 24, wipePct: 48, trigger: 'Парные Офицеры + Гвардия Тир-3' },
+    { name: 'Цитадель ИИ',           pos: 100, hp: 8500, goldReward: 900, escPct: 0,  wipePct: 0,  trigger: 'Победа команды!' }
+  ];
+
+  const PRESETS = {
+    optimal: {
+      label: '⚖️ Оптимальный темп',
+      params: {
+        matchMin: 30,
+        pauseIntervalMin: 6,
+        timeEscPerMin: 1.8,
+        defenderAdvPct: 24,
+        overextPct: 18,
+        incomeTaxPct: 18,
+        heroImpactPct: 22,
+        aggression: 66,
+        ecoSkill: 82
+      },
+      epochs: clone(DEFAULT_EPOCHS),
+      walls: clone(DEFAULT_WALLS)
+    },
+    rush: {
+      label: '🚀 Слишком быстрый раш',
+      params: {
+        matchMin: 30,
+        pauseIntervalMin: 6,
+        timeEscPerMin: 1.8,
+        defenderAdvPct: 24,
+        overextPct: 18,
+        incomeTaxPct: 18,
+        heroImpactPct: 22,
+        aggression: 96,
+        ecoSkill: 46
+      },
+      epochs: clone(DEFAULT_EPOCHS),
+      walls: clone(DEFAULT_WALLS)
+    },
+    turtle: {
+      label: '🐢 Пассивная оборона (Тертл)',
+      params: {
+        matchMin: 30,
+        pauseIntervalMin: 6,
+        timeEscPerMin: 1.8,
+        defenderAdvPct: 24,
+        overextPct: 18,
+        incomeTaxPct: 18,
+        heroImpactPct: 22,
+        aggression: 22,
+        ecoSkill: 56
+      },
+      epochs: clone(DEFAULT_EPOCHS),
+      walls: clone(DEFAULT_WALLS)
+    },
+    current: {
+      label: '💥 Как сейчас (Без эскалации)',
+      params: {
+        matchMin: 30,
+        pauseIntervalMin: 6,
+        timeEscPerMin: 0.4,
+        defenderAdvPct: 0,
+        overextPct: 0,
+        incomeTaxPct: 0,
+        heroImpactPct: 40,
+        aggression: 88,
+        ecoSkill: 76
+      },
+      epochs: clone(DEFAULT_EPOCHS).map(e => ({ ...e, aiBaseMult: 0.90, pauseBonusPct: 15 })),
+      walls: [
+        { name: 'Рубеж I (отключён)',    pos: 64,  hp: 250,  goldReward: 220, escPct: 0, wipePct: 0, trigger: 'Нет усиления ИИ' },
+        { name: 'Рубеж II (отключён)',   pos: 78,  hp: 250,  goldReward: 220, escPct: 0, wipePct: 0, trigger: 'Нет усиления ИИ' },
+        { name: 'Рубеж III (отключён)',  pos: 90,  hp: 250,  goldReward: 220, escPct: 0, wipePct: 0, trigger: 'Нет усиления ИИ' },
+        { name: 'Цитадель ИИ (3500 HP)', pos: 100, hp: 3500, goldReward: 0,   escPct: 0, wipePct: 0, trigger: 'Быстрый снос без сопротивления' }
+      ]
+    }
+  };
+
+  function clone(v) { return JSON.parse(JSON.stringify(v)); }
+
+  let activePresetKey = 'optimal';
+  let state = clone(PRESETS.optimal);
+  let simResult = null;
+  let currentTime = 0;
+  let playing = false;
+  let playSpeed = 5;
+  let lastRaf = 0;
+  let animTick = 0;
+
+  // ---------------- SIMULATION ENGINE ----------------
+  function getEpochAt(min, epochs) {
+    for (let i = 0; i < epochs.length; i++) {
+      if (min >= epochs[i].start && min < epochs[i].end) return { ep: epochs[i], idx: i };
+    }
+    const last = epochs[epochs.length - 1];
+    return { ep: last, idx: epochs.length - 1 };
+  }
+
+  function simulate(cfg) {
+    const p = cfg.params;
+    const totalSec = Math.max(300, Math.round(p.matchMin * 60));
+    const dt = 10; // 10s step for crisp curves
+    const steps = Math.floor(totalSec / dt);
+
+    const agg = p.aggression / 100;       // 0..1
+    const eco = p.ecoSkill / 100;         // 0..1
+    const heroBase = p.heroImpactPct / 100;
+    const defAdv = p.defenderAdvPct / 100;
+    const overext = p.overextPct / 100;
+    const pauseSec = Math.max(60, Math.round(p.pauseIntervalMin * 60));
+
+    // Lane positions (0 = Ally Citadel, 50 = MID, 100 = Enemy Citadel)
+    const fronts = [50, 50, 50];
+    const laneBias = [0.99, 1.03, 0.98]; // Center contested slightly harder by Officer
+
+    // Enemy walls state
+    const walls = cfg.walls.map((w, i) => ({ ...w, idx: i, curHp: w.hp, broken: false }));
+    // Ally defenses (mirror)
+    const allyWalls = [
+      { name: 'Союзный форпост', pos: 36, hp: 2200, curHp: 2200, broken: false },
+      { name: 'Союзная стена',   pos: 22, hp: 3400, curHp: 3400, broken: false },
+      { name: 'Союзная Цитадель',pos: 0,  hp: 5000, curHp: 5000, broken: false }
+    ];
+
+    let cumGold = 0;
+    let refCumGold = 0;
+    let pauseMult = 1.0;
+    let breachEsc = 0.0;       // permanent AI escalation from breached borders (AI War)
+    let surgePower = 0.0;      // temporary wrath spike (decays over ~90s)
+    let eventBoost = 0.0;      // temporary hero/team boost from X Hero Siege mini-event
+    let rescues = 0;
+    let lastPauseIdx = 0;
+    let triggeredEvents = new Set();
+    let outcome = 'timeout';
+    let endSec = totalSec;
+    let midTicks = 0;
+    let peakThreatRatio = 1.0;
+
+    const frames = [];
+    const events = [];
+
+    for (let s = 0; s <= steps; s++) {
+      const t = s * dt;
+      const min = t / 60;
+      const { ep, idx: epIdx } = getEpochAt(min, cfg.epochs);
+
+      // Tactical pause trigger every pauseIntervalMin (except t=0 and t>=totalSec)
+      const pauseIdx = Math.floor(t / pauseSec);
+      let isPauseMoment = false;
+      if (t > 0 && t < totalSec && pauseIdx > lastPauseIdx) {
+        lastPauseIdx = pauseIdx;
+        isPauseMoment = true;
+        const prevEp = cfg.epochs[Math.min(pauseIdx - 1, cfg.epochs.length - 1)];
+        const bonus = (prevEp ? prevEp.pauseBonusPct : 0) / 100;
+        // Efficient economy makes better use of tactical pause upgrades
+        const effectiveBonus = bonus * (0.65 + 0.50 * eco);
+        pauseMult *= (1 + effectiveBonus);
+        events.push({
+          t,
+          kind: 'pause',
+          title: `Пауза ${fmtTime(t)} — Апгрейд`,
+          desc: `Тактическая остановка: +${Math.round(effectiveBonus * 100)}% к силе от перестройки 5×5 и открытия ${ep.maxTier}.`
+        });
+      }
+
+      // Timed mini-event (X Hero Siege style)
+      for (let i = 0; i < cfg.epochs.length; i++) {
+        const ee = cfg.epochs[i];
+        if (!triggeredEvents.has(i) && ee.eventSec > 0 && t >= ee.eventSec) {
+          triggeredEvents.add(i);
+          if (eco >= 0.48 && outcome === 'timeout') {
+            eventBoost += 0.14;
+            cumGold += 160 + i * 55;
+            events.push({
+              t,
+              kind: 'event',
+              title: `${ee.eventName}`,
+              desc: `Команда закрыла событие: +${160 + i * 55}g и временный бафф +14% урона.`
+            });
+          } else {
+            surgePower += 0.16;
+            events.push({
+              t,
+              kind: 'breach',
+              title: `Провал: ${ee.eventName}`,
+              desc: `Команда не успела на событие — ИИ получил рывок давления +16% на 90 сек.`
+            });
+          }
+        }
+      }
+
+      // Progressive economy & tax (Castle Fight style)
+      const grossGpm = ep.goldPerMin * (0.72 + 0.52 * eco) * (0.94 + 0.14 * agg);
+      const excess = Math.max(0, grossGpm - 140);
+      const netGpm = grossGpm - excess * (p.incomeTaxPct / 100);
+      const refGpm = DEFAULT_EPOCHS[Math.min(epIdx, DEFAULT_EPOCHS.length - 1)].goldPerMin;
+
+      if (s > 0) {
+        cumGold += netGpm * (dt / 60);
+        refCumGold += refGpm * (dt / 60);
+      }
+
+      // Power curves
+      const heroFactor = heroBase * (0.55 + 0.65 * eco) * (0.75 + 0.35 * agg);
+      const teamPower = 100 * (1 + cumGold / 520) * pauseMult * (1 + heroFactor) * (1 + eventBoost);
+
+      // AI Base power: baseline * epoch * (1 + time escalation) * (1 + breach escalation + wrath surge)
+      const timeEsc = (p.timeEscPerMin / 100) * min;
+      // Turtle penalty: passive players give the AI extra uncontested compounding
+      const turtleDrift = agg < 0.38 ? (0.38 - agg) * 0.65 * (min / 12) : 0;
+      const aiNominal = 100 * (1 + refCumGold / 520) * ep.aiBaseMult;
+      const aiBasePower = aiNominal * (1 + timeEsc + turtleDrift) * (1 + breachEsc + surgePower);
+
+      // Average front & spatial modifier (Defender's Advantage + Overextension)
+      const avgFrontBefore = (fronts[0] + fronts[1] + fronts[2]) / 3;
+      const pushDepth = Math.max(0, (avgFrontBefore - 50) / 50); // 0..1 inside enemy half
+      const defDepth = Math.max(0, (50 - avgFrontBefore) / 50);  // 0..1 inside ally half
+      const enemySpatialMult = 1 + pushDepth * (defAdv + overext);
+      const allySpatialMult = 1 + defDepth * (defAdv * 0.62);
+      const effectiveTeam = teamPower * allySpatialMult * (0.86 + 0.24 * agg);
+      const effectiveAi = aiBasePower * enemySpatialMult;
+
+      const threatRatio = effectiveAi / Math.max(1, effectiveTeam);
+      if (threatRatio > peakThreatRatio) peakThreatRatio = threatRatio;
+      if (avgFrontBefore >= 35 && avgFrontBefore <= 65) midTicks++;
+
+      // Find next intact enemy wall and ally wall
+      const nextWall = walls.find(w => !w.broken) || null;
+      const nextAllyWall = allyWalls.find(w => !w.broken) || null;
+
+      // Snapshot before applying movement
+      frames.push({
+        t,
+        min,
+        epIdx,
+        epName: ep.name,
+        maxTier: ep.maxTier,
+        isPauseMoment,
+        fronts: [...fronts],
+        avgFront: avgFrontBefore,
+        teamPower,
+        aiBasePower,
+        effectiveTeam,
+        effectiveAi,
+        netGpm,
+        cumGold,
+        timeEscPct: Math.round((timeEsc + turtleDrift) * 100),
+        breachEscPct: Math.round(breachEsc * 100),
+        surgePct: Math.round(surgePower * 100),
+        spatialPct: Math.round((enemySpatialMult - 1) * 100),
+        allySpatialPct: Math.round((allySpatialMult - 1) * 100),
+        walls: walls.map(w => ({ name: w.name, pos: w.pos, hp: w.hp, curHp: w.curHp, broken: w.broken })),
+        allyWalls: allyWalls.map(w => ({ name: w.name, pos: w.pos, hp: w.hp, curHp: w.curHp, broken: w.broken })),
+        eventBoostPct: Math.round(eventBoost * 100)
+      });
+
+      if (outcome !== 'timeout') continue;
+
+      // Per-lane front movement & siege damage
+      let siegeDmgEnemy = 0;
+      let siegeDmgAlly = 0;
+      for (let l = 0; l < 3; l++) {
+        // Gentle oscillation so the clash feels alive like a real tug of war
+        const waveOsc = Math.sin(t * 0.045 + l * 2.1) * 0.42;
+        const laneTeam = effectiveTeam * (l === 1 ? 0.99 : 1.01);
+        const laneAi = effectiveAi * laneBias[l];
+        const ratio = (laneTeam - laneAi) / Math.max(laneTeam, laneAi);
+        const pushSpeed = (ratio * 7.2 + (agg - 0.5) * 1.05 + waveOsc) * (dt / 10);
+
+        fronts[l] = Math.max(0, Math.min(100, fronts[l] + pushSpeed));
+
+        // Clamp against intact enemy fortification
+        if (nextWall && fronts[l] >= nextWall.pos - 1.5) {
+          fronts[l] = nextWall.pos - 1.5;
+          if (ratio > -0.18) {
+            const dpsFactor = Math.max(0.25, 0.72 + ratio * 1.8) * (0.65 + 0.60 * agg);
+            siegeDmgEnemy += (effectiveTeam * 0.18) * dpsFactor * (dt / 10);
+          }
+        }
+        // Clamp against intact ally fortification
+        if (nextAllyWall && fronts[l] <= nextAllyWall.pos + 1.5) {
+          fronts[l] = nextAllyWall.pos + 1.5;
+          if (ratio < 0.18) {
+            const dpsFactor = Math.max(0.25, 0.70 - ratio * 1.6);
+            siegeDmgAlly += (effectiveAi * 0.20) * dpsFactor * (dt / 10);
+          }
+        }
+      }
+
+      // Apply siege damage to enemy fortification
+      if (nextWall && siegeDmgEnemy > 0) {
+        nextWall.curHp = Math.max(0, nextWall.curHp - siegeDmgEnemy);
+        if (nextWall.curHp <= 0) {
+          nextWall.broken = true;
+          cumGold += nextWall.goldReward;
+          if (nextWall.pos >= 100) {
+            outcome = 'win';
+            endSec = t;
+            events.push({ t, kind: 'end-win', title: '🏆 ПОБЕДА — Цитадель пала!', desc: `Команда пробила финальную цитадель на ${fmtTime(t)}.` });
+          } else {
+            breachEsc += nextWall.escPct / 100;
+            surgePower += Math.min(0.45, nextWall.escPct / 100 * 1.15);
+            if (nextWall.wipePct > 0) {
+              rescues++;
+              const pushBack = (nextWall.wipePct / 100) * 44;
+              for (let l = 0; l < 3; l++) fronts[l] = Math.max(18, fronts[l] - pushBack);
+            }
+            events.push({
+              t,
+              kind: 'breach',
+              title: `Прорыв: ${nextWall.name}`,
+              desc: `+${nextWall.goldReward}g команде • ИИ навсегда +${nextWall.escPct}% • Сброс фронта (${nextWall.wipePct}%) • ${nextWall.trigger}.`
+            });
+          }
+        }
+      }
+
+      // Apply siege damage to ally fortification
+      if (nextAllyWall && siegeDmgAlly > 0 && outcome === 'timeout') {
+        nextAllyWall.curHp = Math.max(0, nextAllyWall.curHp - siegeDmgAlly);
+        if (nextAllyWall.curHp <= 0) {
+          nextAllyWall.broken = true;
+          if (nextAllyWall.pos <= 0) {
+            outcome = 'loss';
+            endSec = t;
+            events.push({ t, kind: 'end-loss', title: '💔 ПОРАЖЕНИЕ — Цитадель пала', desc: `Эскалация ИИ задавила оборону на ${fmtTime(t)}.` });
+          } else {
+            events.push({
+              t,
+              kind: 'breach',
+              title: `Потеряна: ${nextAllyWall.name}`,
+              desc: `ИИ продавил оборону — бонус защиты базы вырос, но до Цитадели всё ближе.`
+            });
+          }
+        }
+      }
+
+      // Decay temporary spikes
+      surgePower *= Math.pow(0.86, dt / 10);
+      eventBoost *= Math.pow(0.90, dt / 10);
+    }
+
+    if (outcome === 'timeout') {
+      const lastF = frames[frames.length - 1].avgFront;
+      outcome = lastF >= 52 ? 'win-time' : 'loss-time';
+      events.push({
+        t: totalSec,
+        kind: lastF >= 52 ? 'end-win' : 'end-loss',
+        title: lastF >= 52 ? '⏱ Победа по очкам (30:00)' : '⏱ Поражение по времени (30:00)',
+        desc: `Линия фронта остановилась на ${Math.round(lastF)}% карты.`
+      });
+    }
+
+    const breachesCount = walls.filter(w => w.broken && w.pos < 100).length;
+    const midPct = Math.round((midTicks / Math.max(1, frames.length)) * 100);
+
+    return { frames, events, outcome, endSec, totalSec, breachesCount, midPct, peakThreatRatio, rescues };
+  }
+
+  function fmtTime(sec) {
+    const s = Math.max(0, Math.round(sec));
+    const m = Math.floor(s / 60);
+    const r = s % 60;
+    return `${String(m).padStart(2, '0')}:${String(r).padStart(2, '0')}`;
+  }
+
+  function getFrameAt(t) {
+    const fs = simResult.frames;
+    const idx = Math.max(0, Math.min(fs.length - 1, Math.round(t / 10)));
+    return fs[idx];
+  }
+
+  // ---------------- RENDERING: BATTLEFIELD CANVAS ----------------
+  const bCanvas = document.getElementById('battleCanvas');
+  const bCtx = bCanvas.getContext('2d');
+
+  function drawBattlefield() {
+    const f = getFrameAt(currentTime);
+    const W = bCanvas.width, H = bCanvas.height;
+    const padL = 70, padR = 70;
+    const xOf = pct => padL + (pct / 100) * (W - padL - padR);
+    const laneYs = [72, 155, 238];
+
+    bCtx.clearRect(0, 0, W, H);
+
+    // Background terrain bands
+    const grad = bCtx.createLinearGradient(0, 0, W, 0);
+    grad.addColorStop(0, '#0a1814');
+    grad.addColorStop(0.5, '#0d1322');
+    grad.addColorStop(1, '#1d0d13');
+    bCtx.fillStyle = grad;
+    bCtx.fillRect(0, 0, W, H);
+
+    // Mid zone highlight (35..65%)
+    bCtx.fillStyle = 'rgba(56, 189, 248, 0.05)';
+    bCtx.fillRect(xOf(35), 14, xOf(65) - xOf(35), H - 36);
+    bCtx.strokeStyle = 'rgba(56, 189, 248, 0.25)';
+    bCtx.setLineDash([5, 5]);
+    bCtx.beginPath();
+    bCtx.moveTo(xOf(50), 14);
+    bCtx.lineTo(xOf(50), H - 24);
+    bCtx.stroke();
+    bCtx.setLineDash([]);
+    bCtx.fillStyle = '#7dd3fc';
+    bCtx.font = 'bold 11px sans-serif';
+    bCtx.textAlign = 'center';
+    bCtx.fillText('МИД (50%)', xOf(50), 26);
+
+    // Draw 3 lanes
+    laneYs.forEach((ly, li) => {
+      bCtx.fillStyle = '#182135';
+      bCtx.fillRect(xOf(0), ly - 24, xOf(100) - xOf(0), 48);
+      bCtx.strokeStyle = 'rgba(255,255,255,0.06)';
+      bCtx.lineWidth = 1;
+      bCtx.strokeRect(xOf(0), ly - 24, xOf(100) - xOf(0), 48);
+
+      bCtx.fillStyle = 'rgba(232,237,247,0.45)';
+      bCtx.font = 'bold 10px sans-serif';
+      bCtx.textAlign = 'left';
+      bCtx.fillText(li === 0 ? 'ВЕРХ' : li === 1 ? 'ЦЕНТР' : 'НИЗ', xOf(0) + 10, ly - 10);
+    });
+
+    // Draw Ally fortifications
+    f.allyWalls.forEach(w => {
+      const wx = xOf(w.pos);
+      const isCit = w.pos === 0;
+      const bw = isCit ? 32 : 12;
+      const bh = isCit ? 228 : 210;
+      bCtx.fillStyle = w.broken ? 'rgba(71,85,105,0.22)' : 'rgba(34,197,94,0.25)';
+      bCtx.strokeStyle = w.broken ? '#475569' : '#22c55e';
+      bCtx.lineWidth = 2;
+      bCtx.fillRect(wx - bw / 2, 155 - bh / 2, bw, bh);
+      bCtx.strokeRect(wx - bw / 2, 155 - bh / 2, bw, bh);
+
+      // HP bar
+      if (!w.broken) {
+        const ratio = Math.max(0, w.curHp / w.hp);
+        bCtx.fillStyle = '#090c12';
+        bCtx.fillRect(wx - 22, H - 22, 44, 6);
+        bCtx.fillStyle = '#22c55e';
+        bCtx.fillRect(wx - 22, H - 22, 44 * ratio, 6);
+      }
+      bCtx.fillStyle = w.broken ? '#64748b' : '#86efac';
+      bCtx.font = 'bold 10px sans-serif';
+      bCtx.textAlign = 'center';
+      bCtx.fillText(isCit ? 'БАЗА' : `${w.pos}%`, wx, H - 27);
+    });
+
+    // Draw Enemy fortifications
+    f.walls.forEach((w, wi) => {
+      const wx = xOf(w.pos);
+      const isCit = w.pos >= 100;
+      const bw = isCit ? 32 : 12;
+      const bh = isCit ? 228 : 210;
+      bCtx.fillStyle = w.broken ? 'rgba(71,85,105,0.2)' : 'rgba(239,68,68,0.26)';
+      bCtx.strokeStyle = w.broken ? '#475569' : (wi === 0 ? '#f59e0b' : wi === 1 ? '#fb7185' : '#ef4444');
+      bCtx.lineWidth = 2;
+      bCtx.fillRect(wx - bw / 2, 155 - bh / 2, bw, bh);
+      bCtx.strokeRect(wx - bw / 2, 155 - bh / 2, bw, bh);
+
+      if (w.broken) {
+        bCtx.strokeStyle = '#64748b';
+        bCtx.beginPath();
+        bCtx.moveTo(wx - 7, 130); bCtx.lineTo(wx + 7, 180);
+        bCtx.stroke();
+      } else {
+        const ratio = Math.max(0, w.curHp / w.hp);
+        bCtx.fillStyle = '#090c12';
+        bCtx.fillRect(wx - 22, H - 22, 44, 6);
+        bCtx.fillStyle = '#ef4444';
+        bCtx.fillRect(wx - 22, H - 22, 44 * ratio, 6);
+      }
+      bCtx.fillStyle = w.broken ? '#64748b' : '#fca5a5';
+      bCtx.font = 'bold 10px sans-serif';
+      bCtx.textAlign = 'center';
+      bCtx.fillText(isCit ? 'ЦИТАДЕЛЬ' : `Р${wi + 1} (${w.pos}%)`, wx, H - 27);
+    });
+
+    // Animated armies clashing at each lane's front[l]
+    animTick += 0.08;
+    laneYs.forEach((ly, li) => {
+      const fx = xOf(f.fronts[li]);
+      const count = 8;
+
+      // Ally squad with non-stacking separation + front shields
+      for (let i = 0; i < count; i++) {
+        const row = i % 3;
+        const col = Math.floor(i / 3);
+        const ux = fx - 12 - col * 14 + Math.sin(animTick * 1.6 + i + li) * 2.2;
+        const uy = ly + (row - 1) * 12 + Math.cos(animTick * 1.3 + i) * 1.6;
+        bCtx.beginPath();
+        bCtx.arc(ux, uy, 4.3, 0, Math.PI * 2);
+        bCtx.fillStyle = '#22c55e';
+        bCtx.fill();
+        if (col === 0) {
+          bCtx.beginPath();
+          bCtx.arc(ux, uy, 6.8, -0.85, 0.85);
+          bCtx.strokeStyle = '#60a5fa';
+          bCtx.lineWidth = 2;
+          bCtx.stroke();
+        }
+      }
+
+      // Enemy squad + Officer on center lane
+      for (let i = 0; i < count; i++) {
+        const row = i % 3;
+        const col = Math.floor(i / 3);
+        const isOff = li === 1 && i === 0;
+        const ux = fx + 12 + col * 14 + Math.sin(animTick * 1.7 + i * 1.3 + li) * 2.2;
+        const uy = ly + (row - 1) * 12 + Math.cos(animTick * 1.2 + i) * 1.6;
+        bCtx.beginPath();
+        bCtx.arc(ux, uy, isOff ? 7.5 : 4.3, 0, Math.PI * 2);
+        bCtx.fillStyle = isOff ? '#a855f7' : '#ef4444';
+        bCtx.fill();
+        if (isOff) {
+          bCtx.strokeStyle = '#fff';
+          bCtx.lineWidth = 1.6;
+          bCtx.stroke();
+        } else if (col === 0) {
+          bCtx.beginPath();
+          bCtx.arc(ux, uy, 6.8, Math.PI - 0.85, Math.PI + 0.85);
+          bCtx.strokeStyle = '#fb7185';
+          bCtx.lineWidth = 2;
+          bCtx.stroke();
+        }
+      }
+
+      // Flying directional projectiles
+      for (let k = 0; k < 2; k++) {
+        const p01 = ((animTick * 0.45 + k * 0.5 + li * 0.2) % 1);
+        const isAllyP = k === 0;
+        const px = isAllyP ? (fx - 52 + p01 * 68) : (fx + 52 - p01 * 68);
+        const py = ly + (k === 0 ? -8 : 8) - Math.sin(p01 * Math.PI) * 9;
+        bCtx.beginPath();
+        bCtx.arc(px, py, 2.5, 0, Math.PI * 2);
+        bCtx.fillStyle = isAllyP ? '#38bdf8' : '#f59e0b';
+        bCtx.fill();
+      }
+
+      // Clash marker glow
+      const glow = bCtx.createRadialGradient(fx, ly, 2, fx, ly, 18);
+      glow.addColorStop(0, f.surgePct > 6 ? 'rgba(239,68,68,0.5)' : 'rgba(245,158,11,0.32)');
+      glow.addColorStop(1, 'rgba(0,0,0,0)');
+      bCtx.fillStyle = glow;
+      bCtx.beginPath();
+      bCtx.arc(fx, ly, 18, 0, Math.PI * 2);
+      bCtx.fill();
+    });
+
+    // Heroes (2 active dots moving near average front)
+    const hx = xOf(f.avgFront);
+    [{ dy: -83, ph: 0 }, { dy: 83, ph: 1.9 }].forEach(h => {
+      const x = hx - 20 + Math.sin(animTick + h.ph) * 18;
+      const y = 155 + h.dy + Math.cos(animTick * 1.4 + h.ph) * 6;
+      bCtx.beginPath();
+      bCtx.arc(x, y, 12, 0, Math.PI * 2);
+      bCtx.strokeStyle = 'rgba(56,189,248,0.35)';
+      bCtx.lineWidth = 1.5;
+      bCtx.stroke();
+      bCtx.beginPath();
+      bCtx.arc(x, y, 6.2, 0, Math.PI * 2);
+      bCtx.fillStyle = '#38bdf8';
+      bCtx.fill();
+      bCtx.strokeStyle = '#fff';
+      bCtx.lineWidth = 1.5;
+      bCtx.stroke();
+    });
+
+    // Tactical Pause / Surge overlay banners
+    if (f.isPauseMoment) {
+      bCtx.fillStyle = 'rgba(245, 158, 11, 0.14)';
+      bCtx.fillRect(0, 0, W, H);
+      bCtx.strokeStyle = '#f59e0b';
+      bCtx.lineWidth = 3;
+      bCtx.strokeRect(2, 2, W - 4, H - 4);
+      bCtx.fillStyle = '#fcd34d';
+      bCtx.font = 'bold 14px sans-serif';
+      bCtx.textAlign = 'center';
+      bCtx.fillText(`⏸ ТАКТИЧЕСКАЯ ПАУЗА ${fmtTime(f.t)} — ПРОКАЧКА, ПОСТРОЙКИ 5×5 И ОТКРЫТИЕ ${f.maxTier}`, W / 2, 26);
+    } else if (f.surgePct > 6) {
+      bCtx.fillStyle = `rgba(239,68,68,${Math.min(0.18, f.surgePct / 220)})`;
+      bCtx.fillRect(0, 0, W, H);
+      bCtx.fillStyle = '#fca5a5';
+      bCtx.font = 'bold 13px sans-serif';
+      bCtx.textAlign = 'right';
+      bCtx.fillText(`⚠ ПРОБУЖДЕНИЕ ИИ: +${f.surgePct}%`, W - 18, 26);
+    }
+  }
+
+  // ---------------- RENDERING: CHARTS ----------------
+  const fChart = document.getElementById('frontChart');
+  const fCtx = fChart.getContext('2d');
+  const pChart = document.getElementById('powerChart');
+  const pCtx = pChart.getContext('2d');
+
+  function drawFrontChart() {
+    const W = fChart.width, H = fChart.height;
+    const pl = 42, pr = 16, pt = 18, pb = 26;
+    const pw = W - pl - pr, ph = H - pt - pb;
+    const fs = simResult.frames;
+    const total = simResult.totalSec;
+    const xOf = t => pl + (t / total) * pw;
+    const yOf = v => pt + (1 - v / 100) * ph;
+
+    fCtx.clearRect(0, 0, W, H);
+    fCtx.fillStyle = '#0a0d15';
+    fCtx.fillRect(0, 0, W, H);
+
+    // Mid safe band
+    fCtx.fillStyle = 'rgba(56,189,248,0.06)';
+    fCtx.fillRect(pl, yOf(65), pw, yOf(35) - yOf(65));
+
+    // Grid & Wall threshold lines
+    [0, 22, 36, 50, 64, 78, 90, 100].forEach(pct => {
+      const y = yOf(pct);
+      fCtx.strokeStyle = pct === 50 ? 'rgba(56,189,248,0.45)' : pct >= 64 && pct < 100 ? 'rgba(239,68,68,0.28)' : 'rgba(255,255,255,0.06)';
+      fCtx.setLineDash(pct === 50 || (pct >= 64 && pct < 100) ? [4, 4] : []);
+      fCtx.beginPath();
+      fCtx.moveTo(pl, y);
+      fCtx.lineTo(W - pr, y);
+      fCtx.stroke();
+      fCtx.setLineDash([]);
+      fCtx.fillStyle = pct === 50 ? '#7dd3fc' : '#64748b';
+      fCtx.font = '10px sans-serif';
+      fCtx.textAlign = 'right';
+      fCtx.fillText(`${pct}%`, pl - 5, y + 3);
+    });
+
+    // Vertical pause lines
+    const pauseSec = Math.max(60, state.params.pauseIntervalMin * 60);
+    for (let t = pauseSec; t < total; t += pauseSec) {
+      const x = xOf(t);
+      fCtx.strokeStyle = 'rgba(245,158,11,0.32)';
+      fCtx.setLineDash([3, 3]);
+      fCtx.beginPath();
+      fCtx.moveTo(x, pt);
+      fCtx.lineTo(x, H - pb);
+      fCtx.stroke();
+      fCtx.setLineDash([]);
+    }
+
+    // Time ticks
+    fCtx.fillStyle = '#64748b';
+    fCtx.textAlign = 'center';
+    for (let m = 0; m <= state.params.matchMin; m += 5) {
+      const x = xOf(m * 60);
+      fCtx.fillText(`${m}м`, x, H - 8);
+    }
+
+    // Plot lanes & average
+    const series = [
+      { key: l => l.fronts[0], color: 'rgba(34,197,94,0.6)', w: 1.4 },
+      { key: l => l.fronts[1], color: 'rgba(56,189,248,0.6)', w: 1.4 },
+      { key: l => l.fronts[2], color: 'rgba(245,158,11,0.55)', w: 1.4 },
+      { key: l => l.avgFront,  color: '#e8edf7', w: 2.5 }
+    ];
+    series.forEach(s => {
+      fCtx.strokeStyle = s.color;
+      fCtx.lineWidth = s.w;
+      fCtx.beginPath();
+      fs.forEach((fr, i) => {
+        const x = xOf(fr.t), y = yOf(s.key(fr));
+        if (i === 0) fCtx.moveTo(x, y); else fCtx.lineTo(x, y);
+      });
+      fCtx.stroke();
+    });
+
+    // Event markers
+    simResult.events.forEach(ev => {
+      const x = xOf(ev.t);
+      const fr = getFrameAt(ev.t);
+      const y = yOf(fr.avgFront);
+      fCtx.beginPath();
+      fCtx.arc(x, y, ev.kind === 'breach' ? 4.5 : 3.5, 0, Math.PI * 2);
+      fCtx.fillStyle = ev.kind === 'breach' ? '#ef4444' : ev.kind === 'pause' ? '#f59e0b' : ev.kind === 'end-win' ? '#22c55e' : '#a855f7';
+      fCtx.fill();
+    });
+
+    // Scrubber cursor
+    const cx = xOf(currentTime);
+    fCtx.strokeStyle = '#38bdf8';
+    fCtx.lineWidth = 2;
+    fCtx.beginPath();
+    fCtx.moveTo(cx, pt);
+    fCtx.lineTo(cx, H - pb);
+    fCtx.stroke();
+  }
+
+  function drawPowerChart() {
+    const W = pChart.width, H = pChart.height;
+    const pl = 46, pr = 16, pt = 18, pb = 26;
+    const pw = W - pl - pr, ph = H - pt - pb;
+    const fs = simResult.frames;
+    const total = simResult.totalSec;
+    let maxP = 200;
+    fs.forEach(fr => {
+      maxP = Math.max(maxP, fr.effectiveTeam, fr.effectiveAi, fr.aiBasePower);
+    });
+    maxP *= 1.08;
+    const xOf = t => pl + (t / total) * pw;
+    const yOf = v => pt + (1 - v / maxP) * ph;
+
+    pCtx.clearRect(0, 0, W, H);
+    pCtx.fillStyle = '#0a0d15';
+    pCtx.fillRect(0, 0, W, H);
+
+    // Horizontal grid
+    for (let i = 0; i <= 4; i++) {
+      const v = (maxP * i) / 4;
+      const y = yOf(v);
+      pCtx.strokeStyle = 'rgba(255,255,255,0.06)';
+      pCtx.beginPath();
+      pCtx.moveTo(pl, y);
+      pCtx.lineTo(W - pr, y);
+      pCtx.stroke();
+      pCtx.fillStyle = '#64748b';
+      pCtx.font = '10px sans-serif';
+      pCtx.textAlign = 'right';
+      pCtx.fillText(Math.round(v), pl - 6, y + 3);
+    }
+
+    // Pause lines
+    const pauseSec = Math.max(60, state.params.pauseIntervalMin * 60);
+    for (let t = pauseSec; t < total; t += pauseSec) {
+      const x = xOf(t);
+      pCtx.strokeStyle = 'rgba(245,158,11,0.32)';
+      pCtx.setLineDash([3, 3]);
+      pCtx.beginPath();
+      pCtx.moveTo(x, pt);
+      pCtx.lineTo(x, H - pb);
+      pCtx.stroke();
+      pCtx.setLineDash([]);
+    }
+
+    // Time ticks
+    pCtx.fillStyle = '#64748b';
+    pCtx.textAlign = 'center';
+    for (let m = 0; m <= state.params.matchMin; m += 5) {
+      pCtx.fillText(`${m}м`, xOf(m * 60), H - 8);
+    }
+
+    // Curves
+    [
+      { get: fr => fr.aiBasePower,   color: 'rgba(168,85,247,0.75)', w: 1.8, dash: [5, 3] },
+      { get: fr => fr.effectiveAi,   color: '#ef4444', w: 2.3, dash: [] },
+      { get: fr => fr.effectiveTeam, color: '#22c55e', w: 2.5, dash: [] }
+    ].forEach(s => {
+      pCtx.strokeStyle = s.color;
+      pCtx.lineWidth = s.w;
+      pCtx.setLineDash(s.dash);
+      pCtx.beginPath();
+      fs.forEach((fr, i) => {
+        const x = xOf(fr.t), y = yOf(s.get(fr));
+        if (i === 0) pCtx.moveTo(x, y); else pCtx.lineTo(x, y);
+      });
+      pCtx.stroke();
+      pCtx.setLineDash([]);
+    });
+
+    // Scrubber cursor
+    const cx = xOf(currentTime);
+    pCtx.strokeStyle = '#38bdf8';
+    pCtx.lineWidth = 2;
+    pCtx.beginPath();
+    pCtx.moveTo(cx, pt);
+    pCtx.lineTo(cx, H - pb);
+    pCtx.stroke();
+  }
+
+  function bindChartScrub(canvas) {
+    canvas.style.cursor = 'crosshair';
+    canvas.addEventListener('click', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const px = (e.clientX - rect.left) * (canvas.width / rect.width);
+      const pl = canvas === pChart ? 46 : 42;
+      const pr = 16;
+      const ratio = Math.max(0, Math.min(1, (px - pl) / (canvas.width - pl - pr)));
+      setTime(Math.round((ratio * simResult.totalSec) / 10) * 10);
+    });
+  }
+  bindChartScrub(fChart);
+  bindChartScrub(pChart);
+
+  // ---------------- INSPECTOR & KPI UPDATES ----------------
+  function updateInspector() {
+    const f = getFrameAt(currentTime);
+    document.getElementById('timeReadout').textContent = `${fmtTime(currentTime)} / ${fmtTime(simResult.totalSec)}`;
+    document.getElementById('epochReadout').textContent = `${f.epName} (${f.maxTier})`;
+    document.getElementById('inspTime').textContent = fmtTime(currentTime);
+    document.getElementById('inspPhaseBadge').textContent = f.isPauseMoment
+      ? `⏸ Тактическая пауза (${f.maxTier})`
+      : f.surgePct > 6 ? `⚠ Пробуждение ИИ (+${f.surgePct}%)`
+      : f.avgFront > 62 ? '⚔ Осада рубежа ИИ'
+      : f.avgFront < 38 ? '🛡 Оборона у своей базы'
+      : '⚖️ Борьба в миду';
+
+    document.getElementById('inspGains').innerHTML = `
+      <div class="stat-row"><span>Доход золота (чист.)</span><strong style="color:#fcd34d">+${Math.round(f.netGpm)} g/мин</strong></div>
+      <div class="stat-row"><span>Накоплено за матч</span><strong>${Math.round(f.cumGold)} g</strong></div>
+      <div class="stat-row"><span>Сила команды (итого)</span><strong style="color:#86efac">${Math.round(f.effectiveTeam)}</strong></div>
+      <div class="stat-row"><span>Макс. тир отрядов</span><strong>${f.maxTier}</strong></div>
+      <div class="stat-row"><span>Бонус защиты базы</span><strong>+${f.allySpatialPct}%</strong></div>
+      <div class="stat-row"><span>Бафф от мини-события</span><strong>+${f.eventBoostPct}%</strong></div>
+    `;
+
+    const nextWall = f.walls.find(w => !w.broken);
+    document.getElementById('inspLosses').innerHTML = `
+      <div class="stat-row"><span>Эскалация от времени</span><strong style="color:#d8b4fe">+${f.timeEscPct}%</strong></div>
+      <div class="stat-row"><span>Пробуждение (прорывы)</span><strong style="color:#fca5a5">+${f.breachEscPct}%</strong></div>
+      <div class="stat-row"><span>Временный импульс ИИ</span><strong style="color:#fb7185">+${f.surgePct}%</strong></div>
+      <div class="stat-row"><span>Защита/Растянутость</span><strong>+${f.spatialPct}%</strong></div>
+      <div class="stat-row"><span>Угроза ИИ на фронте</span><strong style="color:#ef4444">${Math.round(f.effectiveAi)}</strong></div>
+      <div class="stat-row"><span>Цель ИИ (след. стена)</span><strong>${nextWall ? `${nextWall.name} (${Math.round(nextWall.curHp)} HP)` : 'Пала'}</strong></div>
+    `;
+
+    let diag = '';
+    const diff = f.effectiveTeam - f.effectiveAi;
+    if (f.isPauseMoment) {
+      diag = `<strong>Тактическая пауза!</strong> Армия ставится на паузу: команда тратит накопленное золото на перестройку сетки 5×5, открывает <strong>${f.maxTier}</strong> и выравнивает отставание от таймера ИИ.`;
+    } else if (f.surgePct > 6) {
+      diag = `<strong>Опасный всплеск после прорыва!</strong> ИИ активировал временное усиление <strong>+${f.surgePct}%</strong>. Если рубеж взят слишком рано, волна-ответ отбрасывает фронт обратно к миду.`;
+    } else if (diff > 35) {
+      diag = `<strong>Преимущество команды (+${Math.round(diff)}).</strong> Линия фронта ползёт вперёд (${Math.round(f.avgFront)}%). Остерегайся раннего пробития стены до паузы, иначе ИИ получит постоянный буст!`;
+    } else if (diff < -35) {
+      diag = `<strong>ИИ пережимает (${Math.round(diff)}).</strong> ${f.timeEscPct > 45 ? 'Часы времени сильно разогнали врага — нужен рывок на событии или прорыв!' : 'Угроза у рубежа/по времени выше силы команды — удерживай оборону до следующей паузы.'}`;
+    } else {
+      diag = `<strong>Живой клинч в миду (${Math.round(f.avgFront)}%).</strong> Силы почти равны — решают герои, уворот от баллистики, фокус офицера и грамотная подготовка к следующей паузе.`;
+    }
+    document.getElementById('inspDiag').innerHTML = diag;
+
+    // Highlight current event chip
+    document.querySelectorAll('.chip').forEach(ch => {
+      const et = Number(ch.dataset.t);
+      ch.classList.toggle('current', Math.abs(et - currentTime) <= 10);
+    });
+  }
+
+  function updateSummaryAndEvents() {
+    const r = simResult;
+    const labelMap = {
+      win: ['🏆 Победа', 'b-green'],
+      'win-time': ['⏱ Победа (30м)', 'b-green'],
+      loss: ['💔 Поражение', 'b-red'],
+      'loss-time': ['⏱ Поражение (30м)', 'b-red']
+    };
+    const [lbl, cls] = labelMap[r.outcome] || ['—', 'b-blue'];
+    const vb = document.getElementById('verdictBadge');
+    vb.className = `badge ${cls}`;
+    vb.textContent = `${lbl} • ${fmtTime(r.endSec)}`;
+
+    document.getElementById('kpiOutcome').textContent = `${lbl.split(' ')[1]} (${fmtTime(r.endSec)})`;
+    document.getElementById('kpiMidPct').textContent = `${r.midPct}%`;
+    document.getElementById('kpiBreaches').textContent = `${r.breachesCount} / 3`;
+    document.getElementById('kpiPeakThreat').textContent = `×${r.peakThreatRatio.toFixed(2)}`;
+    document.getElementById('kpiRescues').textContent = `${r.rescues}`;
+
+    const chips = document.getElementById('eventChips');
+    chips.innerHTML = '';
+    r.events.forEach(ev => {
+      const el = document.createElement('button');
+      el.className = `chip ${ev.kind}`;
+      el.dataset.t = ev.t;
+      el.textContent = `${fmtTime(ev.t)} ${ev.title.replace(/^Пауза \d+:\d+ — /, '⏸ ').replace(/^Прорыв: /, '💥 ')}`;
+      el.onclick = () => setTime(ev.t);
+      chips.appendChild(el);
+    });
+
+    const list = document.getElementById('eventList');
+    list.innerHTML = '';
+    r.events.forEach(ev => {
+      const row = document.createElement('div');
+      row.className = 'ev-item';
+      row.innerHTML = `<span class="t">${fmtTime(ev.t)}</span><div><strong>${ev.title}</strong><div style="color:#93a1be;font-size:11px;">${ev.desc}</div></div>`;
+      row.onclick = () => setTime(ev.t);
+      list.appendChild(row);
+    });
+  }
+
+  function setTime(t) {
+    currentTime = Math.max(0, Math.min(simResult.totalSec, t));
+    document.getElementById('timeScrubber').value = currentTime;
+    updateInspector();
+    drawFrontChart();
+    drawPowerChart();
+  }
+
+  function recompute(keepTime = true) {
+    simResult = simulate(state);
+    const scrub = document.getElementById('timeScrubber');
+    scrub.max = simResult.totalSec;
+    if (!keepTime || currentTime > simResult.totalSec) currentTime = 0;
+    scrub.value = currentTime;
+    updateSummaryAndEvents();
+    updateInspector();
+    drawFrontChart();
+    drawPowerChart();
+  }
+
+  // ---------------- EDITABLE UI BUILDERS ----------------
+  const PARAM_DEFS = [
+    { key: 'matchMin',         label: 'Длина матча (мин)',          min: 10, max: 60,  step: 2,   unit: 'м' },
+    { key: 'pauseIntervalMin', label: 'Интервал пауз (мин)',        min: 3,  max: 12,  step: 1,   unit: 'м' },
+    { key: 'timeEscPerMin',    label: 'Эскалация от времени (%/м)', min: 0,  max: 10,  step: 0.2, unit: '%' },
+    { key: 'defenderAdvPct',   label: 'Бонус защиты базы ИИ (%)',   min: 0,  max: 60,  step: 2,   unit: '%' },
+    { key: 'overextPct',       label: 'Штраф растянутой линии (%)', min: 0,  max: 45,  step: 2,   unit: '%' },
+    { key: 'incomeTaxPct',     label: 'Налог на сверхдоход (%)',    min: 0,  max: 50,  step: 2,   unit: '%' },
+    { key: 'aggression',       label: 'Агрессия игроков (раш)',     min: 0,  max: 100, step: 2,   unit: '%' },
+    { key: 'ecoSkill',         label: 'Скилл экономики / контр',    min: 10, max: 100, step: 2,   unit: '%' }
+  ];
+
+  function renderParams() {
+    const box = document.getElementById('globalParams');
+    box.innerHTML = '';
+    PARAM_DEFS.forEach(def => {
+      const div = document.createElement('div');
+      div.className = 'param';
+      const val = state.params[def.key];
+      div.innerHTML = `
+        <label><span>${def.label}</span><b id="pv_${def.key}">${val}${def.unit}</b></label>
+        <input type="range" min="${def.min}" max="${def.max}" step="${def.step}" value="${val}" />
+      `;
+      const input = div.querySelector('input');
+      input.addEventListener('input', () => {
+        const num = Number(input.value);
+        state.params[def.key] = num;
+        document.getElementById(`pv_${def.key}`).textContent = `${num}${def.unit}`;
+        recompute(true);
+      });
+      box.appendChild(div);
+    });
+  }
+
+  function renderTables() {
+    const eb = document.getElementById('epochsTbody');
+    eb.innerHTML = '';
+    state.epochs.forEach((ep, i) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td style="white-space:nowrap;font-family:monospace;color:#7dd3fc">${String(ep.start).padStart(2,'0')}:00–${String(ep.end).padStart(2,'0')}:00</td>
+        <td><input type="text" data-k="name" value="${esc(ep.name)}" /></td>
+        <td><input type="number" step="0.02" data-k="aiBaseMult" value="${ep.aiBaseMult}" /></td>
+        <td><input type="number" step="5" data-k="goldPerMin" value="${ep.goldPerMin}" /></td>
+        <td><input type="text" style="width:46px" data-k="maxTier" value="${esc(ep.maxTier)}" /></td>
+        <td><input type="number" step="1" data-k="pauseBonusPct" value="${ep.pauseBonusPct}" /></td>
+        <td><input type="text" data-k="eventName" value="${esc(ep.eventName)}" /></td>
+        <td><input type="text" data-k="notes" value="${esc(ep.notes)}" /></td>
+      `;
+      tr.querySelectorAll('input').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const k = inp.dataset.k;
+          state.epochs[i][k] = inp.type === 'number' ? Number(inp.value) : inp.value;
+          recompute(true);
+        });
+      });
+      eb.appendChild(tr);
+    });
+
+    const wb = document.getElementById('wallsTbody');
+    wb.innerHTML = '';
+    state.walls.forEach((w, i) => {
+      const tr = document.createElement('tr');
+      tr.innerHTML = `
+        <td><input type="text" data-k="name" value="${esc(w.name)}" /></td>
+        <td><input type="number" min="52" max="100" step="1" data-k="pos" value="${w.pos}" /></td>
+        <td><input type="number" min="50" step="100" data-k="hp" value="${w.hp}" /></td>
+        <td><input type="number" min="0" step="20" data-k="goldReward" value="${w.goldReward}" /></td>
+        <td><input type="number" min="0" step="1" data-k="escPct" value="${w.escPct}" /></td>
+        <td><input type="number" min="0" max="80" step="1" data-k="wipePct" value="${w.wipePct}" /></td>
+        <td><input type="text" data-k="trigger" value="${esc(w.trigger)}" /></td>
+      `;
+      tr.querySelectorAll('input').forEach(inp => {
+        inp.addEventListener('input', () => {
+          const k = inp.dataset.k;
+          state.walls[i][k] = inp.type === 'number' ? Number(inp.value) : inp.value;
+          recompute(true);
+        });
+      });
+      wb.appendChild(tr);
+    });
+  }
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+  }
+
+  function toast(msg) {
+    const el = document.getElementById('toast');
+    el.textContent = msg;
+    el.classList.add('show');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove('show'), 2200);
+  }
+
+  // ---------------- PRESETS, PLAYBACK & EXPORT ----------------
+  function loadPreset(key) {
+    activePresetKey = key;
+    state = clone(PRESETS[key]);
+    document.querySelectorAll('#presetButtons .btn').forEach(b => b.classList.toggle('active', b.dataset.preset === key));
+    renderParams();
+    renderTables();
+    recompute(false);
+    toast(`Загружен пресет: ${PRESETS[key].label}`);
+  }
+
+  document.querySelectorAll('#presetButtons .btn').forEach(b => {
+    b.addEventListener('click', () => loadPreset(b.dataset.preset));
+  });
+
+  document.getElementById('timeScrubber').addEventListener('input', (e) => {
+    setTime(Number(e.target.value));
+  });
+
+  const playBtn = document.getElementById('playBtn');
+  playBtn.addEventListener('click', () => {
+    playing = !playing;
+    playBtn.textContent = playing ? '⏸ Пауза' : '▶ Играть';
+  });
+
+  const speeds = [1, 5, 15];
+  document.getElementById('speedBtn').addEventListener('click', (e) => {
+    const next = speeds[(speeds.indexOf(playSpeed) + 1) % speeds.length];
+    playSpeed = next;
+    e.target.textContent = `Скорость: ${next}×`;
+  });
+
+  document.getElementById('resetBtn').addEventListener('click', () => loadPreset(activePresetKey));
+
+  document.getElementById('copyMdBtn').addEventListener('click', async () => {
+    const p = state.params;
+    let md = `### Параметры симуляции (${PRESETS[activePresetKey].label})\n`;
+    md += `- Длина матча: **${p.matchMin} мин**, паузы каждые **${p.pauseIntervalMin} мин**\n`;
+    md += `- Эскалация от времени: **+${p.timeEscPerMin}%/мин**, защита базы ИИ: **+${p.defenderAdvPct}%**, штраф растянутой линии: **+${p.overextPct}%**, налог: **${p.incomeTaxPct}%**\n\n`;
+    md += `| Интервал | Эпоха | База ИИ | Золото/мин | Макс. Тир | Пауза (+%) | Событие | Заметка |\n|---|---|---|---|---|---|---|---|\n`;
+    state.epochs.forEach(e => {
+      md += `| ${e.start}:00–${e.end}:00 | ${e.name} | ×${e.aiBaseMult} | ${e.goldPerMin} | ${e.maxTier} | +${e.pauseBonusPct}% | ${e.eventName} | ${e.notes} |\n`;
+    });
+    md += `\n| Рубеж | Поз. | HP | Награда | Пост. усиление ИИ | Сброс волны | Триггер |\n|---|---|---|---|---|---|---|\n`;
+    state.walls.forEach(w => {
+      md += `| ${w.name} | ${w.pos}% | ${w.hp} | ${w.goldReward}g | +${w.escPct}% | ${w.wipePct}% | ${w.trigger} |\n`;
+    });
+    try {
+      await navigator.clipboard.writeText(md);
+      toast('Markdown-таблицы скопированы в буфер!');
+    } catch {
+      prompt('Скопируй Markdown вручную:', md);
+    }
+  });
+
+  document.getElementById('exportJsonBtn').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `megaslop-balance-${activePresetKey}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+    toast('JSON экспортирован');
+  });
+
+  document.getElementById('importJsonBtn').addEventListener('click', () => {
+    document.getElementById('importJsonFile').click();
+  });
+  document.getElementById('importJsonFile').addEventListener('change', (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(String(reader.result));
+        if (parsed.params && Array.isArray(parsed.epochs) && Array.isArray(parsed.walls)) {
+          state = parsed;
+          renderParams();
+          renderTables();
+          recompute(false);
+          toast('JSON импортирован!');
+        } else toast('Неверный формат JSON');
+      } catch { toast('Ошибка чтения JSON'); }
+    };
+    reader.readAsText(file);
+  });
+
+  // ---------------- MAIN LOOP ----------------
+  function tick(ts) {
+    if (!lastRaf) lastRaf = ts;
+    const dtSec = Math.min(0.1, (ts - lastRaf) / 1000);
+    lastRaf = ts;
+
+    if (playing) {
+      currentTime += dtSec * playSpeed * 8;
+      if (currentTime >= simResult.totalSec) {
+        currentTime = simResult.totalSec;
+        playing = false;
+        playBtn.textContent = '▶ Играть';
+      }
+      document.getElementById('timeScrubber').value = Math.round(currentTime);
+      updateInspector();
+      drawFrontChart();
+      drawPowerChart();
+    }
+    drawBattlefield();
+    requestAnimationFrame(tick);
+  }
+
+  // Init
+  renderParams();
+  renderTables();
+  recompute(false);
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>
